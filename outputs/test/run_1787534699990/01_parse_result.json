@@ -1,0 +1,84 @@
+{
+  "document": {
+    "documentId": "82767c90-acae-4307-bfd9-210215c4d5c0",
+    "metadata": {
+      "filename": "khbd-test.pdf",
+      "pageCount": 10,
+      "fileSize": 0,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pages": [
+      {
+        "pageNumber": 1,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      },
+      {
+        "pageNumber": 2,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      },
+      {
+        "pageNumber": 3,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      },
+      {
+        "pageNumber": 4,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      },
+      {
+        "pageNumber": 5,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      },
+      {
+        "pageNumber": 6,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      },
+      {
+        "pageNumber": 7,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      },
+      {
+        "pageNumber": 8,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      },
+      {
+        "pageNumber": 9,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      },
+      {
+        "pageNumber": 10,
+        "width": 547.2,
+        "height": 782.4,
+        "rotation": 0
+      }
+    ],
+    "sections": [],
+    "paragraphs": [],
+    "tables": [],
+    "activities": [],
+    "semanticLabels": [],
+    "reviews": [],
+    "annotations": [],
+    "createdAt": "2026-08-24T01:25:00.228Z",
+    "updatedAt": "2026-08-24T01:25:00.229Z"
+  },
+  "rawText": "\n--- Page 1 ---\n\n--- Page 2 ---\n\n--- Page 3 ---\n\n--- Page 4 ---\n\n--- Page 5 ---\n\n--- Page 6 ---\n\n--- Page 7 ---\n\n--- Page 8 ---\n\n--- Page 9 ---\n\n--- Page 10 ---\n",
+  "textItems": []
+}

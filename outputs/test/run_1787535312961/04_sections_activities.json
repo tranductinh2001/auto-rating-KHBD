@@ -1,0 +1,266 @@
+{
+  "sections": [
+    {
+      "sectionId": "section_01",
+      "title": "KE HOACH BAI DAY",
+      "level": 3,
+      "startParagraphId": "p_0001",
+      "endParagraphId": "p_0001",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_02",
+      "title": "Mon: Toan - Lop 3",
+      "level": 3,
+      "startParagraphId": "p_0002",
+      "endParagraphId": "p_0002",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_03",
+      "title": "Bai: Phep cong cac so trong pham vi 10 000",
+      "level": 3,
+      "startParagraphId": "p_0003",
+      "endParagraphId": "p_0003",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_04",
+      "title": "I. MUC TIÊU",
+      "level": 1,
+      "startParagraphId": "p_0004",
+      "endParagraphId": "p_0004",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_05",
+      "title": "1. Kien thuc: HS biet cach thuc hien phep cong cac so co bon chu so (co nho mot lan).",
+      "level": 3,
+      "startParagraphId": "p_0005",
+      "endParagraphId": "p_0005",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_06",
+      "title": "2. Ky nang: Ren HS tinh toan chinh xac, nhanh tay.",
+      "level": 3,
+      "startParagraphId": "p_0006",
+      "endParagraphId": "p_0006",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_07",
+      "title": "3. Thai do: Giao duc HS tinh can than, cham chi.",
+      "level": 3,
+      "startParagraphId": "p_0007",
+      "endParagraphId": "p_0007",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_08",
+      "title": "II. CHUAN BI",
+      "level": 1,
+      "startParagraphId": "p_0008",
+      "endParagraphId": "p_0010",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_09",
+      "title": "III. CAC HOAT DONG DAY HOC",
+      "level": 1,
+      "startParagraphId": "p_0011",
+      "endParagraphId": "p_0011",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_10",
+      "title": "Hoat dong 1: Khoi dong (5 phut)",
+      "level": 3,
+      "startParagraphId": "p_0012",
+      "endParagraphId": "p_0012",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_11",
+      "title": "GV: Goi HS len bang lam bai tap: 3456 + 1234 = ?",
+      "level": 3,
+      "startParagraphId": "p_0013",
+      "endParagraphId": "p_0013",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_12",
+      "title": "HS: 2 HS len bang lam, ca lop lam vao bang con",
+      "level": 3,
+      "startParagraphId": "p_0014",
+      "endParagraphId": "p_0014",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_13",
+      "title": "GV: Nhan xet, danh gia",
+      "level": 3,
+      "startParagraphId": "p_0015",
+      "endParagraphId": "p_0015",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_14",
+      "title": "HS: Nhan xet bai cua ban",
+      "level": 3,
+      "startParagraphId": "p_0016",
+      "endParagraphId": "p_0017",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_15",
+      "title": "Hoat dong 2: Hinh thanh kien thuc (15 phut)",
+      "level": 3,
+      "startParagraphId": "p_0018",
+      "endParagraphId": "p_0026",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_16",
+      "title": "Hoat dong 3: Luyen tap (15 phut)",
+      "level": 3,
+      "startParagraphId": "p_0027",
+      "endParagraphId": "p_0027",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_17",
+      "title": "Bai 1 (trang 106): Tinh",
+      "level": 3,
+      "startParagraphId": "p_0028",
+      "endParagraphId": "p_0029",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_18",
+      "title": "Bai 2 (trang 106): Dat tinh roi tinh",
+      "level": 3,
+      "startParagraphId": "p_0030",
+      "endParagraphId": "p_0031",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_19",
+      "title": "Bai 3 (trang 106): Giai bai toan",
+      "level": 3,
+      "startParagraphId": "p_0032",
+      "endParagraphId": "p_0033",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_20",
+      "title": "Hoi cua hang ban duoc tat ca bao nhieu kg gao?",
+      "level": 3,
+      "startParagraphId": "p_0034",
+      "endParagraphId": "p_0034",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_21",
+      "title": "Hoat dong 4: Van dung (5 phut)",
+      "level": 3,
+      "startParagraphId": "p_0035",
+      "endParagraphId": "p_0035",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_22",
+      "title": "HS ve nha lam bai tap 4, 5 trang 107.",
+      "level": 3,
+      "startParagraphId": "p_0036",
+      "endParagraphId": "p_0036",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_23",
+      "title": "Chuan bi bai: Tru cac so trong pham vi 10 000.",
+      "level": 3,
+      "startParagraphId": "p_0037",
+      "endParagraphId": "p_0037",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_24",
+      "title": "IV. CUNG CO - DAN DO",
+      "level": 1,
+      "startParagraphId": "p_0038",
+      "endParagraphId": "p_0040",
+      "startPage": 1,
+      "endPage": 2
+    },
+    {
+      "sectionId": "section_25",
+      "title": "Cau hoi on tap:",
+      "level": 3,
+      "startParagraphId": "p_0041",
+      "endParagraphId": "p_0041",
+      "startPage": 2,
+      "endPage": 2
+    },
+    {
+      "sectionId": "section_26",
+      "title": "1. Khi cong cac so co bon chu so, ta can luu y dieu gi?",
+      "level": 3,
+      "startParagraphId": "p_0042",
+      "endParagraphId": "p_0042",
+      "startPage": 2,
+      "endPage": 2
+    },
+    {
+      "sectionId": "section_27",
+      "title": "2. Neu cac buoc thuc hien phep cong 3526 + 2759.",
+      "level": 3,
+      "startParagraphId": "p_0043",
+      "endParagraphId": "p_0043",
+      "startPage": 2,
+      "endPage": 2
+    },
+    {
+      "sectionId": "section_28",
+      "title": "3. Muon kiem tra ket qua phep cong, ta co the lam the nao?",
+      "level": 3,
+      "startParagraphId": "p_0044",
+      "endParagraphId": "p_0044",
+      "startPage": 2,
+      "endPage": 2
+    },
+    {
+      "sectionId": "section_29",
+      "title": "Ngay soan: .../.../2024 Nguoi soan: GV",
+      "level": 3,
+      "startParagraphId": "p_0045",
+      "endParagraphId": "p_0045",
+      "startPage": 2,
+      "endPage": 2
+    }
+  ],
+  "activities": []
+}

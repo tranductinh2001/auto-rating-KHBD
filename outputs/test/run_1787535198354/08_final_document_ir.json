@@ -1,0 +1,1131 @@
+{
+  "documentId": "c8157ec6-e152-4c9e-b67f-57ff433de919",
+  "metadata": {
+    "filename": "khbd-synthetic.pdf",
+    "pageCount": 2,
+    "fileSize": 0,
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "width": 612,
+      "height": 792,
+      "rotation": 0
+    },
+    {
+      "pageNumber": 2,
+      "width": 612,
+      "height": 792,
+      "rotation": 0
+    }
+  ],
+  "sections": [
+    {
+      "sectionId": "section_01",
+      "title": "K\u001e¾ HO\u001e CH BÀI D\u001e Y",
+      "level": 3,
+      "startParagraphId": "p_0001",
+      "endParagraphId": "p_0001",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_02",
+      "title": "Môn: Toán - L\u001eÛp 3",
+      "level": 3,
+      "startParagraphId": "p_0002",
+      "endParagraphId": "p_0002",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_03",
+      "title": "Bài: Phép c\u001eÙng các s\u001eÑ trong ph\u001e¡m vi 10 000",
+      "level": 3,
+      "startParagraphId": "p_0003",
+      "endParagraphId": "p_0003",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_04",
+      "title": "I. M\u001eäC TIÊU",
+      "level": 1,
+      "startParagraphId": "p_0004",
+      "endParagraphId": "p_0004",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_05",
+      "title": "1. Ki\u001e¿n th\u001eéc: HS bi\u001e¿t cách th\u001eñc hi\u001eÇn phép c\u001eÙng các s\u001eÑ có b\u001eÑn ch\u001eï s\u001eÑ (có nh\u001eÛ m\u001eÙt l\u001e§n).",
+      "level": 3,
+      "startParagraphId": "p_0005",
+      "endParagraphId": "p_0005",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_06",
+      "title": "2. K\u001eù n\u00106æs¢\u0005.†â\u0004…2\u0007NÖæ‚\u0007Fþ\u0016â\u00066ŽÖæ‚\u0007Ž\u00162Â\u0006æ†\u0016æ‚\u0006æ•ë–â",
+      "level": 3,
+      "startParagraphId": "p_0006",
+      "endParagraphId": "p_0006",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_07",
+      "title": "3. Thái \u0011 \u0011 í“¢\u0004vž\u0016ò\u0006AîV2\u0004…2\u0007NÖæ‚\u00061ê–â\u0007F•êÖâÂ\u00066•\u0003m ch\u001eÉ.",
+      "level": 3,
+      "startParagraphId": "p_0007",
+      "endParagraphId": "p_0007",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_08",
+      "title": "II. CHU\u001e¨N B\u001eÊ",
+      "level": 1,
+      "startParagraphId": "p_0008",
+      "endParagraphId": "p_0010",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_09",
+      "title": "III. CÁC HO\u001e T \u0011 \u0001 í„är\u0004Aê\u0005’\u0004•ìÄ",
+      "level": 1,
+      "startParagraphId": "p_0011",
+      "endParagraphId": "p_0011",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_10",
+      "title": "Ho\u001e¡t \u0011 \u0011 í–ær\u0003\u0013¢\u0004¶•íö’\u0001\u0011\u001eÙng (5 phút)",
+      "level": 3,
+      "startParagraphId": "p_0012",
+      "endParagraphId": "p_0014",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_11",
+      "title": "GV: Nh\u001e-n xét, \u0011 \u001e \u0016 æ‚\u0006vž",
+      "level": 3,
+      "startParagraphId": "p_0015",
+      "endParagraphId": "p_0016",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_12",
+      "title": "Ho\u001e¡t \u0011 \u0011 í–ær\u0003#¢\u0004ŽÆæ‚\u0007FŽ\u0006æ‚\u0006¶‘ëöâ\u0007F•î–2\u0002ƒ\u0013R\u0007\u0006•§B",
+      "level": 3,
+      "startParagraphId": "p_0017",
+      "endParagraphId": "p_0025",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_13",
+      "title": "Ho\u001e¡t \u0011 \u0011 í–ær\u00033¢\u0004ÇW‘ìvâ\u0007Aê×\u0002\u0002ƒ\u0013R\u0007\u0006•§B",
+      "level": 3,
+      "startParagraphId": "p_0026",
+      "endParagraphId": "p_0026",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_14",
+      "title": "Bài 1 (trang 106): Tính",
+      "level": 3,
+      "startParagraphId": "p_0027",
+      "endParagraphId": "p_0028",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_15",
+      "title": "Bài 2 (trang 106): \u0011 \u0001 ëwB\u0007NÖæ‚\u0007!í6’\u0007NÖæ",
+      "level": 3,
+      "startParagraphId": "p_0029",
+      "endParagraphId": "p_0030",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_16",
+      "title": "Bài 3 (trang 106): Gi\u001e£i bài toán",
+      "level": 3,
+      "startParagraphId": "p_0031",
+      "endParagraphId": "p_0033",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_17",
+      "title": "Ho\u001e¡t \u0011 \u0011 í–ær\u0003C¢V\u001e-n d\u001eång (5 phút)",
+      "level": 3,
+      "startParagraphId": "p_0034",
+      "endParagraphId": "p_0034",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_18",
+      "title": "HS v\u001eÁ nhà làm bài t\u001e-p 4, 5 trang 107.",
+      "level": 3,
+      "startParagraphId": "p_0035",
+      "endParagraphId": "p_0036",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_19",
+      "title": "IV. C\u001eæNG C\u001eÐ - D\u001e¶N DÒ",
+      "level": 1,
+      "startParagraphId": "p_0037",
+      "endParagraphId": "p_0039",
+      "startPage": 1,
+      "endPage": 1
+    },
+    {
+      "sectionId": "section_20",
+      "title": "Câu h\u001eÏi ôn t\u001e-p:",
+      "level": 3,
+      "startParagraphId": "p_0040",
+      "endParagraphId": "p_0040",
+      "startPage": 2,
+      "endPage": 2
+    },
+    {
+      "sectionId": "section_21",
+      "title": "1. Khi c\u001eÙng các s\u001eÑ có b\u001eÑn ch\u001eï s\u001eÑ, ta c\u001e§n l\u001b\u0007R\u000fÒ\u0001\u0011i\u001eÁu gì?",
+      "level": 3,
+      "startParagraphId": "p_0041",
+      "endParagraphId": "p_0041",
+      "startPage": 2,
+      "endPage": 2
+    },
+    {
+      "sectionId": "section_22",
+      "title": "2. Nêu các b\u001b\u0001í¶2\u0007F•ï\u00162\u0006†‘ìvâ\u0007\u0006Ž—\u0002\u00061í–ær\u00033S#b\u0002²\u0003#sS’",
+      "level": 3,
+      "startParagraphId": "p_0042",
+      "endParagraphId": "p_0042",
+      "startPage": 2,
+      "endPage": 2
+    },
+    {
+      "sectionId": "section_23",
+      "title": "3. Mu\u001eÑn ki\u001eÃm tra k\u001e¿t qu\u001e£ phép c\u001eÙng, ta có th\u001eÃ làm th\u001e¿ nào?",
+      "level": 3,
+      "startParagraphId": "p_0043",
+      "endParagraphId": "p_0043",
+      "startPage": 2,
+      "endPage": 2
+    },
+    {
+      "sectionId": "section_24",
+      "title": "Ngày so\u001e¡n: .../.../2024 Ng\u001b\u0001íÖ’\u00076ñê\u0016ã¢\u0004u",
+      "level": 3,
+      "startParagraphId": "p_0044",
+      "endParagraphId": "p_0044",
+      "startPage": 2,
+      "endPage": 2
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": "p_0001",
+      "page": 1,
+      "text": "K\u001e¾ HO\u001e CH BÀI D\u001e Y",
+      "type": "heading_3",
+      "bbox": {
+        "x": 236.016003,
+        "y": 62.29399999999998,
+        "width": 162.46800000000002,
+        "height": 18
+      }
+    },
+    {
+      "id": "p_0002",
+      "page": 1,
+      "text": "Môn: Toán - L\u001eÛp 3",
+      "type": "heading_3",
+      "bbox": {
+        "x": 263.484001,
+        "y": 89.327,
+        "width": 93.48000000000002,
+        "height": 12
+      }
+    },
+    {
+      "id": "p_0003",
+      "page": 1,
+      "text": "Bài: Phép c\u001eÙng các s\u001eÑ trong ph\u001e¡m vi 10 000",
+      "type": "heading_3",
+      "bbox": {
+        "x": 208.506003,
+        "y": 102.71900000000005,
+        "width": 216.31200000000004,
+        "height": 12
+      }
+    },
+    {
+      "id": "p_0004",
+      "page": 1,
+      "text": "I. M\u001eäC TIÊU",
+      "type": "heading_1",
+      "bbox": {
+        "x": 50,
+        "y": 130.86900000000003,
+        "width": 80.07999999999998,
+        "height": 14
+      }
+    },
+    {
+      "id": "p_0005",
+      "page": 1,
+      "text": "1. Ki\u001e¿n th\u001eéc: HS bi\u001e¿t cách th\u001eñc hi\u001eÇn phép c\u001eÙng các s\u001eÑ có b\u001eÑn ch\u001eï s\u001eÑ (có nh\u001eÛ m\u001eÙt l\u001e§n).",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 149.80460000000005,
+        "width": 394.405,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0006",
+      "page": 1,
+      "text": "2. K\u001eù n\u00106æs¢\u0005.†â\u0004…2\u0007NÖæ‚\u0007Fþ\u0016â\u00066ŽÖæ‚\u0007Ž\u00162Â\u0006æ†\u0016æ‚\u0006æ•ë–â",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 162.0806,
+        "width": 229.94399999999996,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0007",
+      "page": 1,
+      "text": "3. Thái \u0011 \u0011 í“¢\u0004vž\u0016ò\u0006AîV2\u0004…2\u0007NÖæ‚\u00061ê–â\u0007F•êÖâÂ\u00066•\u0003m ch\u001eÉ.",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 174.35659999999996,
+        "width": 233.26599999999996,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0008",
+      "page": 1,
+      "text": "II. CHU\u001e¨N B\u001eÊ",
+      "type": "heading_1",
+      "bbox": {
+        "x": 50,
+        "y": 200.95759999999996,
+        "width": 85.946,
+        "height": 14
+      }
+    },
+    {
+      "id": "p_0009",
+      "page": 1,
+      "text": "- GV: B\u001e£ng ph\u001eå, ph\u001e¥n màu, b\u001eÙ \u0011 \u0011 í2\u0006O–ær\u0006Aê\u0017’\u0006•ìÖ2Toán.",
+      "type": "list_item",
+      "bbox": {
+        "x": 50,
+        "y": 219.89319999999998,
+        "width": 240.26200000000006,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0010",
+      "page": 1,
+      "text": "- HS: V\u001eß bài t\u001e-p, b\u001e£ng con, ph\u001e¥n.",
+      "type": "list_item",
+      "bbox": {
+        "x": 50,
+        "y": 232.16920000000005,
+        "width": 146.71800000000002,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0011",
+      "page": 1,
+      "text": "III. CÁC HO\u001e T \u0011 \u0001 í„är\u0004Aê\u0005’\u0004•ìÄ",
+      "type": "heading_1",
+      "bbox": {
+        "x": 50,
+        "y": 258.77020000000005,
+        "width": 165.508,
+        "height": 14
+      }
+    },
+    {
+      "id": "p_0012",
+      "page": 1,
+      "text": "Ho\u001e¡t \u0011 \u0011 í–ær\u0003\u0013¢\u0004¶•íö’\u0001\u0011\u001eÙng (5 phút)",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 278.38879999999995,
+        "width": 151.008,
+        "height": 12
+      }
+    },
+    {
+      "id": "p_0013",
+      "page": 1,
+      "text": "GV: G\u001eÍi HS lên b\u001e£ng làm bài t\u001e-p: 3456 + 1234 = ?",
+      "type": "paragraph",
+      "bbox": {
+        "x": 50,
+        "y": 294.309,
+        "width": 221.80399999999997,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0014",
+      "page": 1,
+      "text": "HS: 2 HS lên b\u001e£ng làm, c\u001e£ l\u001eÛp làm vào b\u001e£ng con",
+      "type": "paragraph",
+      "bbox": {
+        "x": 50,
+        "y": 306.585,
+        "width": 218.49299999999994,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0015",
+      "page": 1,
+      "text": "GV: Nh\u001e-n xét, \u0011 \u001e \u0016 æ‚\u0006vž",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 318.861,
+        "width": 94.644,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0016",
+      "page": 1,
+      "text": "GV: Gi\u001eÛi thi\u001eÇu bài m\u001eÛi: \"Hôm nay chúng ta s\u001e½ h\u001eÍc bài Phép c\u001eÙng các s\u001eÑ có b\u001eÑn ch\u001eï s\u001eÑ\"",
+      "type": "paragraph",
+      "bbox": {
+        "x": 50,
+        "y": 331.137,
+        "width": 402.281,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0017",
+      "page": 1,
+      "text": "Ho\u001e¡t \u0011 \u0011 í–ær\u0003#¢\u0004ŽÆæ‚\u0007FŽ\u0006æ‚\u0006¶‘ëöâ\u0007F•î–2\u0002ƒ\u0013R\u0007\u0006•§B",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 356.372,
+        "width": 215.856,
+        "height": 12
+      }
+    },
+    {
+      "id": "p_0018",
+      "page": 1,
+      "text": "a) GV h\u001b\u0001í¶ær\u0006Aê¶â\u0004…2\u0007F•ï\u00162\u0006†‘ìvâ\u0007\u0006Ž—\u0002\u00061í–æs¢\u00033S#b\u0002²\u0003#sS",
+      "type": "paragraph",
+      "bbox": {
+        "x": 50,
+        "y": 372.2922,
+        "width": 225.49999999999994,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0019",
+      "page": 1,
+      "text": "- \u0011 \u0001 ëwB\u0007NÖæƒ¢Vi\u001e¿t các s\u001eÑ cùng hàng th\u001e³ng c\u001eÙt v\u001eÛi nhau.",
+      "type": "list_item",
+      "bbox": {
+        "x": 58.25,
+        "y": 384.5682,
+        "width": 255.04599999999994,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0020",
+      "page": 1,
+      "text": "- Tính: 6 + 9 = 15, vi\u001e¿t 5 nh\u001eÛ 1.",
+      "type": "list_item",
+      "bbox": {
+        "x": 58.25,
+        "y": 396.8442,
+        "width": 140.76700000000002,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0021",
+      "page": 1,
+      "text": "2 + 5 + 1 = 8.",
+      "type": "list_item",
+      "bbox": {
+        "x": 80.25,
+        "y": 409.1202,
+        "width": 59.861999999999995,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0022",
+      "page": 1,
+      "text": "5 + 7 = 12, vi\u001e¿t 2 nh\u001eÛ 1.",
+      "type": "list_item",
+      "bbox": {
+        "x": 80.25,
+        "y": 421.3962,
+        "width": 108.34999999999997,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0023",
+      "page": 1,
+      "text": "3 + 2 + 1 = 6.",
+      "type": "list_item",
+      "bbox": {
+        "x": 80.25,
+        "y": 433.6722,
+        "width": 59.861999999999995,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0024",
+      "page": 1,
+      "text": "- K\u001e¿t qu\u001e£: 3526 + 2759 = 6285",
+      "type": "list_item",
+      "bbox": {
+        "x": 58.25,
+        "y": 445.9482,
+        "width": 136.76299999999998,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0025",
+      "page": 1,
+      "text": "b) HS th\u001eñc hành làm bài t\u001e-p m\u001e«u: 3574 + 1836 = ?",
+      "type": "paragraph",
+      "bbox": {
+        "x": 50,
+        "y": 470.5002,
+        "width": 222.618,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0026",
+      "page": 1,
+      "text": "Ho\u001e¡t \u0011 \u0011 í–ær\u00033¢\u0004ÇW‘ìvâ\u0007Aê×\u0002\u0002ƒ\u0013R\u0007\u0006•§B",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 495.7352,
+        "width": 161.35199999999998,
+        "height": 12
+      }
+    },
+    {
+      "id": "p_0027",
+      "page": 1,
+      "text": "Bài 1 (trang 106): Tính",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 511.6554,
+        "width": 101.464,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0028",
+      "page": 1,
+      "text": "3248 + 4757 = ? 4563 + 3428 = ? 5829 + 3625 = ?",
+      "type": "list_item",
+      "bbox": {
+        "x": 55.5,
+        "y": 523.9313999999999,
+        "width": 244.37599999999998,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0029",
+      "page": 1,
+      "text": "Bài 2 (trang 106): \u0011 \u0001 ëwB\u0007NÖæ‚\u0007!í6’\u0007NÖæ",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 548.4834,
+        "width": 172.92000000000002,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0030",
+      "page": 1,
+      "text": "3456 + 2347 = ? 7890 + 1234 = ?",
+      "type": "list_item",
+      "bbox": {
+        "x": 55.5,
+        "y": 560.7594,
+        "width": 158.33399999999997,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0031",
+      "page": 1,
+      "text": "Bài 3 (trang 106): Gi\u001e£i bài toán",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 585.3114,
+        "width": 138.70999999999998,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0032",
+      "page": 1,
+      "text": "M\u001eÙt c\u001eía hàng bu\u001eÕi sáng bán \u0011 \u0011 °\u001eãc 3456kg g\u001e¡o, bu\u001eÕi chi\u001eÁu bán \u0011 \u0011 °\u001eãc 2789kg g\u001e¡o.",
+      "type": "paragraph",
+      "bbox": {
+        "x": 55.5,
+        "y": 597.5874,
+        "width": 356.02599999999995,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0033",
+      "page": 1,
+      "text": "H\u001eÏi c\u001eía hàng bán \u0011 \u0011 °\u001eãc t\u001e¥t c\u001e£ bao nhiêu kg g\u001e¡o?",
+      "type": "paragraph",
+      "bbox": {
+        "x": 55.5,
+        "y": 609.8634,
+        "width": 204.798,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0034",
+      "page": 1,
+      "text": "Ho\u001e¡t \u0011 \u0011 í–ær\u0003C¢V\u001e-n d\u001eång (5 phút)",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 635.0984,
+        "width": 161.46,
+        "height": 12
+      }
+    },
+    {
+      "id": "p_0035",
+      "page": 1,
+      "text": "HS v\u001eÁ nhà làm bài t\u001e-p 4, 5 trang 107.",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 651.0186,
+        "width": 165.902,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0036",
+      "page": 1,
+      "text": "Chu\u001e©n b\u001eË bài: Tr\u001eë các s\u001eÑ trong ph\u001e¡m vi 10 000.",
+      "type": "paragraph",
+      "bbox": {
+        "x": 50,
+        "y": 663.2946,
+        "width": 215.226,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0037",
+      "page": 1,
+      "text": "IV. C\u001eæNG C\u001eÐ - D\u001e¶N DÒ",
+      "type": "heading_1",
+      "bbox": {
+        "x": 50,
+        "y": 689.8956000000001,
+        "width": 149.394,
+        "height": 14
+      }
+    },
+    {
+      "id": "p_0038",
+      "page": 1,
+      "text": "- GV nh\u001e-n xét ti\u001e¿t h\u001eÍc, tuyên d\u001b\u0001¡ng HS tích c\u001eñc.",
+      "type": "list_item",
+      "bbox": {
+        "x": 50,
+        "y": 708.8312,
+        "width": 204.52299999999994,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0039",
+      "page": 1,
+      "text": "- D\u001e·n HS v\u001eÁ nhà ôn l\u001e¡i bài, làm bài t\u001e-p \u0011 \u0011 êw’\u0001\u0011\u001eç.",
+      "type": "list_item",
+      "bbox": {
+        "x": 50,
+        "y": 721.1072,
+        "width": 202.24599999999995,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0040",
+      "page": 2,
+      "text": "Câu h\u001eÏi ôn t\u001e-p:",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 58.196000000000026,
+        "width": 76.344,
+        "height": 12
+      }
+    },
+    {
+      "id": "p_0041",
+      "page": 2,
+      "text": "1. Khi c\u001eÙng các s\u001eÑ có b\u001eÑn ch\u001eï s\u001eÑ, ta c\u001e§n l\u001b\u0007R\u000fÒ\u0001\u0011i\u001eÁu gì?",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 71.34900000000005,
+        "width": 238.2929999999999,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0042",
+      "page": 2,
+      "text": "2. Nêu các b\u001b\u0001í¶2\u0007F•ï\u00162\u0006†‘ìvâ\u0007\u0006Ž—\u0002\u00061í–ær\u00033S#b\u0002²\u0003#sS’",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 83.625,
+        "width": 197.901,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0043",
+      "page": 2,
+      "text": "3. Mu\u001eÑn ki\u001eÃm tra k\u001e¿t qu\u001e£ phép c\u001eÙng, ta có th\u001eÃ làm th\u001e¿ nào?",
+      "type": "heading_3",
+      "bbox": {
+        "x": 50,
+        "y": 95.90099999999995,
+        "width": 272.8219999999999,
+        "height": 11
+      }
+    },
+    {
+      "id": "p_0044",
+      "page": 2,
+      "text": "Ngày so\u001e¡n: .../.../2024 Ng\u001b\u0001íÖ’\u00076ñê\u0016ã¢\u0004u",
+      "type": "heading_3",
+      "bbox": {
+        "x": 478.11,
+        "y": 144.322,
+        "width": 88.33000000000004,
+        "height": 21
+      }
+    }
+  ],
+  "tables": [],
+  "activities": [],
+  "semanticLabels": [
+    {
+      "id": "label_p_0001",
+      "targetId": "p_0001",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0002",
+      "targetId": "p_0002",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0003",
+      "targetId": "p_0003",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0004",
+      "targetId": "p_0004",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0005",
+      "targetId": "p_0005",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0006",
+      "targetId": "p_0006",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0007",
+      "targetId": "p_0007",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0008",
+      "targetId": "p_0008",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0009",
+      "targetId": "p_0009",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0010",
+      "targetId": "p_0010",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0011",
+      "targetId": "p_0011",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0012",
+      "targetId": "p_0012",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0013",
+      "targetId": "p_0013",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0014",
+      "targetId": "p_0014",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0015",
+      "targetId": "p_0015",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0016",
+      "targetId": "p_0016",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0017",
+      "targetId": "p_0017",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0018",
+      "targetId": "p_0018",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0019",
+      "targetId": "p_0019",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0020",
+      "targetId": "p_0020",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0021",
+      "targetId": "p_0021",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0022",
+      "targetId": "p_0022",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0023",
+      "targetId": "p_0023",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0024",
+      "targetId": "p_0024",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0025",
+      "targetId": "p_0025",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0026",
+      "targetId": "p_0026",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0027",
+      "targetId": "p_0027",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0028",
+      "targetId": "p_0028",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0029",
+      "targetId": "p_0029",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0030",
+      "targetId": "p_0030",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0031",
+      "targetId": "p_0031",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0032",
+      "targetId": "p_0032",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0033",
+      "targetId": "p_0033",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0034",
+      "targetId": "p_0034",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0035",
+      "targetId": "p_0035",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0036",
+      "targetId": "p_0036",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0037",
+      "targetId": "p_0037",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0038",
+      "targetId": "p_0038",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0039",
+      "targetId": "p_0039",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0040",
+      "targetId": "p_0040",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0041",
+      "targetId": "p_0041",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0042",
+      "targetId": "p_0042",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0043",
+      "targetId": "p_0043",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    },
+    {
+      "id": "label_p_0044",
+      "targetId": "p_0044",
+      "targetType": "paragraph",
+      "label": "UNKNOWN",
+      "confidence": 0,
+      "source": "heuristic"
+    }
+  ],
+  "reviews": [],
+  "annotations": [],
+  "createdAt": "2026-08-24T01:33:18.637Z",
+  "updatedAt": "2026-08-24T01:33:18.638Z"
+}

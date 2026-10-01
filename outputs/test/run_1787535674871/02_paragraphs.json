@@ -1,0 +1,542 @@
+[
+  {
+    "id": "p_0001",
+    "page": 1,
+    "text": "KE HOACH BAI DAY",
+    "type": "heading_3",
+    "bbox": {
+      "x": 220.932006,
+      "y": 62.92399999999998,
+      "width": 170.13600000000002,
+      "height": 18
+    }
+  },
+  {
+    "id": "p_0002",
+    "page": 1,
+    "text": "Mon: Toan - Lop 3",
+    "type": "heading_3",
+    "bbox": {
+      "x": 257.994001,
+      "y": 90.74599999999998,
+      "width": 95.41199999999998,
+      "height": 12
+    }
+  },
+  {
+    "id": "p_0003",
+    "page": 1,
+    "text": "Bai: Phep cong cac so trong pham vi 10 000",
+    "type": "heading_3",
+    "bbox": {
+      "x": 188.568005,
+      "y": 104.61800000000005,
+      "width": 234.86400000000006,
+      "height": 12
+    }
+  },
+  {
+    "id": "p_0004",
+    "page": 1,
+    "text": "I. MUC TIÊU",
+    "type": "heading_1",
+    "bbox": {
+      "x": 50,
+      "y": 133.798,
+      "width": 77.37800000000001,
+      "height": 14
+    }
+  },
+  {
+    "id": "p_0005",
+    "page": 1,
+    "text": "1. Kien thuc: HS biet cach thuc hien phep cong cac so co bon chu so (co nho mot lan).",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 153.30200000000002,
+      "width": 419.4629999999995,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0006",
+    "page": 1,
+    "text": "2. Ky nang: Ren HS tinh toan chinh xac, nhanh tay.",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 166.01800000000003,
+      "width": 246.12499999999983,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0007",
+    "page": 1,
+    "text": "3. Thai do: Giao duc HS tinh can than, cham chi.",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 178.73400000000004,
+      "width": 234.86099999999982,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0008",
+    "page": 1,
+    "text": "II. CHUAN BI",
+    "type": "heading_1",
+    "bbox": {
+      "x": 50,
+      "y": 206.32000000000005,
+      "width": 82.74000000000001,
+      "height": 14
+    }
+  },
+  {
+    "id": "p_0009",
+    "page": 1,
+    "text": "- GV: Bang phu, phan mau, bo do dung day hoc Toan.",
+    "type": "list_item",
+    "bbox": {
+      "x": 50,
+      "y": 225.82399999999996,
+      "width": 261.5909999999997,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0010",
+    "page": 1,
+    "text": "- HS: Vo bai tap, bang con, phan.",
+    "type": "list_item",
+    "bbox": {
+      "x": 50,
+      "y": 238.53999999999996,
+      "width": 160.29199999999992,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0011",
+    "page": 1,
+    "text": "III. CAC HOAT DONG DAY HOC",
+    "type": "heading_1",
+    "bbox": {
+      "x": 50,
+      "y": 266.126,
+      "width": 202.496,
+      "height": 14
+    }
+  },
+  {
+    "id": "p_0012",
+    "page": 1,
+    "text": "Hoat dong 1: Khoi dong (5 phut)",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 286.348,
+      "width": 182.844,
+      "height": 12
+    }
+  },
+  {
+    "id": "p_0013",
+    "page": 1,
+    "text": "GV: Goi HS len bang lam bai tap: 3456 + 1234 = ?",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 302.766,
+      "width": 244.27699999999982,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0014",
+    "page": 1,
+    "text": "HS: 2 HS len bang lam, ca lop lam vao bang con",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 315.482,
+      "width": 236.40099999999984,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0015",
+    "page": 1,
+    "text": "GV: Nhan xet, danh gia",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 328.198,
+      "width": 113.02499999999998,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0016",
+    "page": 1,
+    "text": "HS: Nhan xet bai cua ban",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 340.914,
+      "width": 124.46499999999997,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0017",
+    "page": 1,
+    "text": "GV: Gioi thieu bai moi: \"Hom nay chung ta se hoc bai Phep cong cac so co bon chu so\"",
+    "type": "paragraph",
+    "bbox": {
+      "x": 50,
+      "y": 353.63,
+      "width": 423.54399999999947,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0018",
+    "page": 1,
+    "text": "Hoat dong 2: Hinh thanh kien thuc (15 phut)",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 379.78,
+      "width": 248.86800000000005,
+      "height": 12
+    }
+  },
+  {
+    "id": "p_0019",
+    "page": 1,
+    "text": "a) GV huong dan HS thuc hien phep cong: 3526 + 2759",
+    "type": "paragraph",
+    "bbox": {
+      "x": 50,
+      "y": 396.198,
+      "width": 271.27099999999973,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0020",
+    "page": 1,
+    "text": "- Dat tinh: Viet cac so cung hang thang cot voi nhau.",
+    "type": "list_item",
+    "bbox": {
+      "x": 59.174,
+      "y": 408.914,
+      "width": 253.6049999999997,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0021",
+    "page": 1,
+    "text": "- Tinh: 6 + 9 = 15, viet 5 nho 1.",
+    "type": "list_item",
+    "bbox": {
+      "x": 59.174,
+      "y": 421.63,
+      "width": 148.7199999999999,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0022",
+    "page": 1,
+    "text": "2 + 5 + 1 = 8.",
+    "type": "list_item",
+    "bbox": {
+      "x": 83.63799999999995,
+      "y": 434.346,
+      "width": 65.142,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0023",
+    "page": 1,
+    "text": "5 + 7 = 12, viet 2 nho 1.",
+    "type": "list_item",
+    "bbox": {
+      "x": 83.63799999999995,
+      "y": 447.062,
+      "width": 115.58799999999997,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0024",
+    "page": 1,
+    "text": "3 + 2 + 1 = 6.",
+    "type": "list_item",
+    "bbox": {
+      "x": 83.63799999999995,
+      "y": 459.778,
+      "width": 65.142,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0025",
+    "page": 1,
+    "text": "- Ket qua: 3526 + 2759 = 6285",
+    "type": "list_item",
+    "bbox": {
+      "x": 59.174,
+      "y": 472.494,
+      "width": 148.23599999999993,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0026",
+    "page": 1,
+    "text": "b) HS thuc hanh lam bai tap mau: 3574 + 1836 = ?",
+    "type": "paragraph",
+    "bbox": {
+      "x": 50,
+      "y": 497.926,
+      "width": 246.48799999999977,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0027",
+    "page": 1,
+    "text": "Hoat dong 3: Luyen tap (15 phut)",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 524.076,
+      "width": 186.744,
+      "height": 12
+    }
+  },
+  {
+    "id": "p_0028",
+    "page": 1,
+    "text": "Bai 1 (trang 106): Tinh",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 540.494,
+      "width": 108.22899999999998,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0029",
+    "page": 1,
+    "text": "3248 + 4757 = ? 4563 + 3428 = ? 5829 + 3625 = ?",
+    "type": "list_item",
+    "bbox": {
+      "x": 56.116,
+      "y": 553.21,
+      "width": 270.9519999999998,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0030",
+    "page": 1,
+    "text": "Bai 2 (trang 106): Dat tinh roi tinh",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 578.642,
+      "width": 161.35899999999992,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0031",
+    "page": 1,
+    "text": "3456 + 2347 = ? 7890 + 1234 = ?",
+    "type": "list_item",
+    "bbox": {
+      "x": 56.116,
+      "y": 591.358,
+      "width": 175.53799999999995,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0032",
+    "page": 1,
+    "text": "Bai 3 (trang 106): Giai bai toan",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 616.79,
+      "width": 149.13799999999992,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0033",
+    "page": 1,
+    "text": "Mot cua hang buoi sang ban duoc 3456kg gao, buoi chieu ban duoc 2789kg gao.",
+    "type": "paragraph",
+    "bbox": {
+      "x": 56.116,
+      "y": 629.506,
+      "width": 393.1069999999994,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0034",
+    "page": 1,
+    "text": "Hoi cua hang ban duoc tat ca bao nhieu kg gao?",
+    "type": "heading_3",
+    "bbox": {
+      "x": 56.116,
+      "y": 642.222,
+      "width": 236.65399999999977,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0035",
+    "page": 1,
+    "text": "Hoat dong 4: Van dung (5 phut)",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 668.372,
+      "width": 176.508,
+      "height": 12
+    }
+  },
+  {
+    "id": "p_0036",
+    "page": 1,
+    "text": "HS ve nha lam bai tap 4, 5 trang 107.",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 684.79,
+      "width": 181.82999999999987,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0037",
+    "page": 1,
+    "text": "Chuan bi bai: Tru cac so trong pham vi 10 000.",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 697.506,
+      "width": 226.41299999999984,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0038",
+    "page": 1,
+    "text": "IV. CUNG CO - DAN DO",
+    "type": "heading_1",
+    "bbox": {
+      "x": 50,
+      "y": 725.092,
+      "width": 151.98399999999998,
+      "height": 14
+    }
+  },
+  {
+    "id": "p_0039",
+    "page": 2,
+    "text": "- GV nhan xet tiet hoc, tuyen duong HS tich cuc.",
+    "type": "list_item",
+    "bbox": {
+      "x": 50,
+      "y": 57.898000000000025,
+      "width": 234.0799999999998,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0040",
+    "page": 2,
+    "text": "- Dan HS ve nha on lai bai, lam bai tap day du.",
+    "type": "list_item",
+    "bbox": {
+      "x": 50,
+      "y": 70.61400000000003,
+      "width": 226.8419999999998,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0041",
+    "page": 2,
+    "text": "Cau hoi on tap:",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 109.48000000000002,
+      "width": 87.33599999999998,
+      "height": 12
+    }
+  },
+  {
+    "id": "p_0042",
+    "page": 2,
+    "text": "1. Khi cong cac so co bon chu so, ta can luu y dieu gi?",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 123.04200000000003,
+      "width": 264.27499999999975,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0043",
+    "page": 2,
+    "text": "2. Neu cac buoc thuc hien phep cong 3526 + 2759.",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 135.75800000000004,
+      "width": 248.3139999999998,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0044",
+    "page": 2,
+    "text": "3. Muon kiem tra ket qua phep cong, ta co the lam the nao?",
+    "type": "heading_3",
+    "bbox": {
+      "x": 50,
+      "y": 148.47400000000005,
+      "width": 289.45399999999967,
+      "height": 11
+    }
+  },
+  {
+    "id": "p_0045",
+    "page": 2,
+    "text": "Ngay soan: .../.../2024 Nguoi soan: GV",
+    "type": "heading_3",
+    "bbox": {
+      "x": 464.96,
+      "y": 198.62,
+      "width": 97.04000000000002,
+      "height": 21.559999999999945
+    }
+  }
+]
