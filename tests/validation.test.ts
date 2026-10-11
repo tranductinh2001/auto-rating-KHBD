@@ -2,9 +2,8 @@
 
 import {
   validateDocumentIR,
-  validateBoundingBox,
 } from '@/lib/pdf-parser/parser';
-import { resolveTarget } from '@/lib/coordinate/mapper';
+import { resolveTarget, validateBoundingBox, pdfToScreen } from '@/lib/coordinate/mapper';
 import { DocumentIR, Paragraph, BoundingBox } from '@/types/document';
 
 // Mock data for testing
@@ -27,7 +26,7 @@ const createMockDocument = (): DocumentIR => ({
       title: 'I. Yêu cầu cần đạt',
       level: 1,
       startParagraphId: 'p_0002',
-      endParagraphId: 'p_0005',
+      endParagraphId: 'p_0003',
       startPage: 1,
       endPage: 2,
     },
@@ -54,6 +53,20 @@ const createMockDocument = (): DocumentIR => ({
       type: 'paragraph',
       bbox: { x: 60, y: 640, width: 480, height: 40 },
     },
+    {
+      id: 'p_0004',
+      page: 2,
+      text: 'Hoạt động 1: Khởi động',
+      type: 'activity',
+      bbox: { x: 60, y: 700, width: 480, height: 30 },
+    },
+    {
+      id: 'p_0005',
+      page: 2,
+      text: 'Mục tiêu: Tạo hứng thú cho học sinh...',
+      type: 'paragraph',
+      bbox: { x: 60, y: 650, width: 480, height: 40 },
+    },
   ],
   tables: [],
   activities: [
@@ -62,7 +75,7 @@ const createMockDocument = (): DocumentIR => ({
       title: 'Hoạt động 1: Khởi động',
       type: 'khoi_dong',
       startParagraphId: 'p_0004',
-      endParagraphId: 'p_0007',
+      endParagraphId: 'p_0005',
       startPage: 2,
       endPage: 2,
       teacherActionIds: [],
@@ -190,15 +203,10 @@ describe('Coordinate Transformation', () => {
     const pageHeight = 842;
     const scale = 1.5;
 
-    const result = {
-      x: 150,
-      y: 692, // 842 - (100 + 50) * 1.5
-      width: 300,
-      height: 75,
-    };
-
-    // Simplified check - actual implementation would call pdfToScreen
-    expect(bbox.x * scale).toBe(150);
-    expect(bbox.height * scale).toBe(75);
+    const screenPos = pdfToScreen(bbox, pageHeight, scale);
+    expect(screenPos.x).toBe(150);
+    expect(screenPos.y).toBe(100 * 1.5);
+    expect(screenPos.width).toBe(300);
+    expect(screenPos.height).toBe(75);
   });
 });

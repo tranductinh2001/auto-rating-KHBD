@@ -41,6 +41,9 @@ export interface RuleIssue {
   type: ReviewType;
   message: string;
   suggestion?: string;
+  quote?: string;
+  errorDetail?: string;
+  suggestionExample?: string;
 }
 
 export interface RuleRegistry {

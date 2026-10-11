@@ -25,6 +25,9 @@ export interface Review {
   type: ReviewType;
   message: string;
   suggestion?: string;
+  quote?: string;
+  errorDetail?: string;
+  suggestionExample?: string;
   confidence: number;
   createdAt: string;
 }
@@ -41,3 +44,29 @@ export interface ReviewSummary {
   byType: Record<ReviewType, number>;
   groups: ReviewGroup[];
 }
+
+export interface CategoryScoreDetail {
+  name?: string;
+  score: number;
+  maxScore: number;
+  detail: string;
+}
+
+export interface RubricEvaluation {
+  totalScore: number;
+  maxTotalScore: number;
+  grade: 'A' | 'B' | 'C' | 'D' | 'F' | string;
+  categoryScores: {
+    muc_tieu: CategoryScoreDetail;
+    hoat_dong: CategoryScoreDetail;
+    gv_action: CategoryScoreDetail;
+    hs_action: CategoryScoreDetail;
+    phuong_tien: CategoryScoreDetail;
+    danh_gia: CategoryScoreDetail;
+    [key: string]: CategoryScoreDetail;
+  };
+  strengths: string[];
+  weaknesses: string[];
+  suggestions: string[];
+}
+

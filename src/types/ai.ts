@@ -23,7 +23,7 @@ export interface SemanticLabel {
   targetType: 'paragraph' | 'table_cell' | 'section' | 'activity';
   label: SemanticLabelType;
   confidence: number;
-  source: 'ai' | 'rule' | 'heuristic';
+  source: 'ai' | 'rule' | 'heuristic' | 'fallback';
 }
 
 export interface AIConfig {

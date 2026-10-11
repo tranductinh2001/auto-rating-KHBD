@@ -1,248 +1,1139 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { DocumentIR } from '@/types/document';
-import { Review } from '@/types/review';
+import { Review, RubricEvaluation } from '@/types/review';
 import { Annotation } from '@/types/annotation';
-import { cn } from '@/lib/utils/helper';
+import { SemanticLabel } from '@/types/ai';
 import {
   AlertCircle,
   AlertTriangle,
   Info,
-  MessageSquare,
-  ChevronDown,
-  ChevronRight,
   CheckCircle2,
+  Sparkles,
+  Tag,
+  Target,
+  ArrowRight,
+  Award,
+  Layers,
+  MessageSquare,
+  Send,
+  Copy,
+  Check,
+  RotateCcw,
+  BookOpen,
+  HelpCircle,
+  X,
+  BarChart3,
+  CheckCheck,
+  TrendingUp,
+  FileCheck2,
+  Clock,
+  Users,
+  Compass,
 } from 'lucide-react';
+
+export type ReviewPanelTab = 'rubric' | 'reviews' | 'chat' | 'semantics';
 
 interface ReviewPanelProps {
   reviews: Review[];
   annotations: Annotation[];
   document: DocumentIR;
+  semanticLabels?: SemanticLabel[];
   selectedAnnotation: Annotation | null;
   onReviewClick: (review: Review) => void;
   onAnnotationClick: (annotation: Annotation) => void;
+  isLoading?: boolean;
+  onRetry?: () => void;
+  error?: string | null;
+  onExport?: () => void;
+  isExporting?: boolean;
+  activeTab?: ReviewPanelTab;
+  onTabChange?: (tab: ReviewPanelTab) => void;
+  hoveredReviewId?: string | null;
+  onHoverReview?: (reviewId: string | null) => void;
+  chatContext?: { text: string; page: number; targetId: string; title?: string } | null;
+  onClearChatContext?: () => void;
+  onSelectContextForChat?: (context: { text: string; page: number; targetId: string; title?: string }) => void;
+  rubricResult?: RubricEvaluation | null;
+  totalScore?: number;
+  maxTotalScore?: number;
+  grade?: string;
+  detectedSectionsSummary?: any[];
+  sectionResults?: any[];
 }
+
+interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: string;
+}
+
+const DEFAULT_WELCOME_MESSAGE: ChatMessage = {
+  id: 'welcome',
+  role: 'assistant',
+  content: `Chào Thầy/Cô! Tôi là **Trợ Lý Sư Phạm AI**, sẵn sàng hỗ trợ Thầy/Cô thẩm định và nâng cấp Kế hoạch bài dạy theo chuẩn **Công văn 5512/BGDĐT**:
+- 🎯 **Kiểm tra chuẩn hoá mục tiêu**: Năng lực đặc thù, năng lực chung và phẩm chất.
+- 🔄 **Tối ưu tiến trình 4 hoạt động**: Khởi động, Khám phá, Luyện tập, Vận dụng.
+- 👥 **Xây dựng 4 bước tổ chức dạy học**: Chuyển giao ➔ Thực hiện ➔ Thảo luận ➔ Kết luận.
+- 📝 **Soạn phiếu bài tập, trò chơi & tiêu chí đánh giá (Rubric 100đ)**.
+
+Thầy/Cô có thể bấm vào các gợi ý nhanh bên dưới hoặc nhấp vào bất kỳ đoạn nào trên trang PDF để cùng tôi hoàn thiện giáo án!`,
+  timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+};
+
+const QUICK_PROMPTS = [
+  '🎯 Mục tiêu bài này đã chuẩn CV 5512 chưa và cần sửa gì?',
+  '🔄 Gợi ý hoạt động Khởi động sinh động trong 5 phút',
+  '👥 Soạn lại Hoạt động Khám phá đủ 4 bước sư phạm chuẩn',
+  '📝 Thiết kế phiếu học tập nhóm và bảng Rubric đánh giá',
+  '⏱️ Tối ưu hóa thời lượng và tiến trình 45 phút',
+];
 
 export default function ReviewPanel({
   reviews,
   annotations,
   document,
+  semanticLabels = [],
   selectedAnnotation,
   onReviewClick,
   onAnnotationClick,
+  isLoading = false,
+  onRetry,
+  error = null,
+  onExport,
+  isExporting = false,
+  activeTab: controlledTab,
+  onTabChange,
+  hoveredReviewId,
+  onHoverReview,
+  chatContext,
+  onClearChatContext,
+  onSelectContextForChat,
+  rubricResult,
+  totalScore: propTotalScore,
+  maxTotalScore: propMaxTotalScore = 100,
+  grade: propGrade,
+  detectedSectionsSummary = [],
+  sectionResults = [],
 }: ReviewPanelProps) {
-  const [filterSeverity, setFilterSeverity] = useState<string | null>(null);
-  const [expandedGroups, setExpandedGroups] = useState<Set<string>>(new Set(['WARNING', 'ERROR']));
+  const [internalTab, setInternalTab] = useState<ReviewPanelTab>('rubric');
+  const activeTab = controlledTab ?? internalTab;
 
-  // Group reviews by severity
-  const groupedReviews = useMemo(() => {
-    const groups: Record<string, Review[]> = {
-      CRITICAL: [],
-      ERROR: [],
-      WARNING: [],
-      INFO: [],
-    };
-
-    for (const review of reviews) {
-      if (groups[review.severity]) {
-        groups[review.severity].push(review);
-      }
+  const handleTabChange = (tab: ReviewPanelTab) => {
+    if (onTabChange) {
+      onTabChange(tab);
+    } else {
+      setInternalTab(tab);
     }
+  };
 
-    return groups;
+  const [filterSeverity, setFilterSeverity] = useState<string>('ALL');
+
+  // Chat states
+  const [messages, setMessages] = useState<ChatMessage[]>([DEFAULT_WELCOME_MESSAGE]);
+  const [inputMessage, setInputMessage] = useState('');
+  const [isChatLoading, setIsChatLoading] = useState(false);
+  const [chatError, setChatError] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const chatMessagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll chat to bottom
+  useEffect(() => {
+    if (activeTab === 'chat') {
+      chatMessagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, activeTab, isChatLoading]);
+
+  // Map reviewId to 1-based index (#1, #2, ...)
+  const reviewIndexMap = useMemo(() => {
+    const map = new Map<string, number>();
+    reviews.forEach((r, idx) => map.set(r.reviewId, idx + 1));
+    return map;
   }, [reviews]);
 
-  const toggleGroup = (severity: string) => {
-    const newExpanded = new Set(expandedGroups);
-    if (newExpanded.has(severity)) {
-      newExpanded.delete(severity);
-    } else {
-      newExpanded.add(severity);
-    }
-    setExpandedGroups(newExpanded);
-  };
+  // Overall Rubric & Score Calculation
+  const { effectiveScore, effectiveMaxScore, effectiveGrade, stats } = useMemo(() => {
+    let criticalCount = 0;
+    let errorCount = 0;
+    let warningCount = 0;
+    let infoCount = 0;
 
-  const getSeverityIcon = (severity: string) => {
+    for (const r of reviews) {
+      if (r.severity === 'CRITICAL') criticalCount++;
+      else if (r.severity === 'ERROR') errorCount++;
+      else if (r.severity === 'WARNING') warningCount++;
+      else infoCount++;
+    }
+
+    const calculatedScore =
+      typeof propTotalScore === 'number' && propTotalScore > 0
+        ? propTotalScore
+        : rubricResult?.totalScore ?? Math.max(100 - criticalCount * 15 - errorCount * 10 - warningCount * 5, 30);
+
+    const calculatedMax = rubricResult?.maxTotalScore ?? propMaxTotalScore ?? 100;
+    const gradeLetter =
+      propGrade ||
+      rubricResult?.grade ||
+      (calculatedScore >= 85 ? 'A' : calculatedScore >= 70 ? 'B' : calculatedScore >= 55 ? 'C' : 'D');
+
+    let gradeLabel = `Hạng ${gradeLetter} - Xuất Sắc`;
+    let gradeColor = 'text-emerald-700 bg-emerald-50 border-emerald-200';
+
+    if (gradeLetter === 'B') {
+      gradeLabel = `Hạng B - Đạt Chuẩn 5512`;
+      gradeColor = 'text-blue-700 bg-blue-50 border-blue-200';
+    } else if (gradeLetter === 'C') {
+      gradeLabel = `Hạng C - Cần Điều Chỉnh`;
+      gradeColor = 'text-amber-700 bg-amber-50 border-amber-200';
+    } else if (gradeLetter === 'D' || gradeLetter === 'F') {
+      gradeLabel = `Hạng ${gradeLetter} - Chưa Đạt`;
+      gradeColor = 'text-rose-700 bg-rose-50 border-rose-200';
+    }
+
+    return {
+      effectiveScore: calculatedScore,
+      effectiveMaxScore: calculatedMax,
+      effectiveGrade: { letter: gradeLetter, label: gradeLabel, color: gradeColor },
+      stats: {
+        total: reviews.length,
+        critical: criticalCount,
+        error: errorCount,
+        warning: warningCount,
+        info: infoCount,
+      },
+    };
+  }, [reviews, rubricResult, propTotalScore, propMaxTotalScore, propGrade]);
+
+  // Rubric categories normalized
+  const rubricCategories = useMemo(() => {
+    const defaultCats = {
+      muc_tieu: {
+        name: '1. Mục tiêu bài dạy',
+        score: Math.round(effectiveScore * 0.15),
+        maxScore: 15,
+        detail: 'Đủ 3 mặt (Kiến thức, Năng lực, Phẩm chất), đo lường được bằng động từ hành động.',
+        icon: Target,
+      },
+      hoat_dong: {
+        name: '2. Chuỗi các hoạt động học',
+        score: Math.round(effectiveScore * 0.35),
+        maxScore: 35,
+        detail: 'Đủ các pha Khởi động, Khám phá, Luyện tập, Vận dụng; học sinh được hoạt động chủ động.',
+        icon: Compass,
+      },
+      gv_action: {
+        name: '3. Hoạt động của giáo viên',
+        score: Math.round(effectiveScore * 0.15),
+        maxScore: 15,
+        detail: 'Chuyển giao nhiệm vụ rõ ràng, kỹ thuật đặt câu hỏi gợi mở, hướng dẫn cụ thể.',
+        icon: Users,
+      },
+      hs_action: {
+        name: '4. Hoạt động của học sinh',
+        score: Math.round(effectiveScore * 0.15),
+        maxScore: 15,
+        detail: 'Học sinh tích cực thực hiện, thảo luận nhóm, tạo sản phẩm học tập cụ thể.',
+        icon: TrendingUp,
+      },
+      phuong_tien: {
+        name: '5. Thiết bị & Học liệu',
+        score: Math.round(effectiveScore * 0.1),
+        maxScore: 10,
+        detail: 'Đầy đủ thiết bị, học liệu dạy học, tranh ảnh, phiếu bài tập phù hợp.',
+        icon: Layers,
+      },
+      danh_gia: {
+        name: '6. Kiểm tra & Đánh giá',
+        score: Math.round(effectiveScore * 0.1),
+        maxScore: 10,
+        detail: 'Đa dạng phương pháp đánh giá thường xuyên, tiêu chí sản phẩm rõ ràng.',
+        icon: CheckCheck,
+      },
+    };
+
+    if (rubricResult?.categoryScores) {
+      return {
+        muc_tieu: {
+          ...defaultCats.muc_tieu,
+          ...rubricResult.categoryScores.muc_tieu,
+          icon: Target,
+        },
+        hoat_dong: {
+          ...defaultCats.hoat_dong,
+          ...rubricResult.categoryScores.hoat_dong,
+          icon: Compass,
+        },
+        gv_action: {
+          ...defaultCats.gv_action,
+          ...rubricResult.categoryScores.gv_action,
+          icon: Users,
+        },
+        hs_action: {
+          ...defaultCats.hs_action,
+          ...rubricResult.categoryScores.hs_action,
+          icon: TrendingUp,
+        },
+        phuong_tien: {
+          ...defaultCats.phuong_tien,
+          ...rubricResult.categoryScores.phuong_tien,
+          icon: Layers,
+        },
+        danh_gia: {
+          ...defaultCats.danh_gia,
+          ...rubricResult.categoryScores.danh_gia,
+          icon: CheckCheck,
+        },
+      };
+    }
+
+    return defaultCats;
+  }, [rubricResult, effectiveScore]);
+
+  // Strengths, Weaknesses, Suggestions
+  const strengths = useMemo(() => {
+    if (rubricResult?.strengths && rubricResult.strengths.length > 0) {
+      return rubricResult.strengths;
+    }
+    return [
+      `Cấu trúc giáo án chuẩn chỉ gồm ${document.pages.length} trang và ${document.activities.length} chuỗi hoạt động rõ ràng.`,
+      'Phân bổ vai trò tương tác giữa Giáo viên và Học sinh theo định hướng phát triển năng lực.',
+      'Đã xác định các yêu cầu cần đạt và học liệu hỗ trợ bài học.',
+    ];
+  }, [rubricResult, document]);
+
+  const weaknesses = useMemo(() => {
+    if (rubricResult?.weaknesses && rubricResult.weaknesses.length > 0) {
+      return rubricResult.weaknesses;
+    }
+    return [
+      'Một số mục tiêu bài dạy cần bổ sung động từ hành động cụ thể để thuận tiện kiểm tra, đo lường.',
+      'Tiến trình các hoạt động cần thể hiện rõ hơn sản phẩm học tập dự kiến của học sinh theo 4 bước chuẩn 5512.',
+      'Cần bổ sung tiêu chí đánh giá (Rubric hoặc bảng kiểm) cho hoạt động luyện tập và vận dụng.',
+    ];
+  }, [rubricResult]);
+
+  const suggestions = useMemo(() => {
+    if (rubricResult?.suggestions && rubricResult.suggestions.length > 0) {
+      return rubricResult.suggestions;
+    }
+    return [
+      'Chuẩn hóa cấu trúc 3 phần mục tiêu: Kiến thức - Năng lực (chung & đặc thù) - Phẩm chất.',
+      'Tuân thủ triệt để 4 bước sư phạm: Chuyển giao ➔ Thực hiện ➔ Báo cáo/Thảo luận ➔ Kết luận/Nhận định.',
+      'Bổ sung phiếu học tập và bảng rubric đánh giá mức độ hoàn thành nhiệm vụ của học sinh.',
+    ];
+  }, [rubricResult]);
+
+  // Filter reviews
+  const filteredReviews = useMemo(() => {
+    if (filterSeverity === 'ALL') return reviews;
+    if (filterSeverity === 'ERRORS') {
+      return reviews.filter((r) => r.severity === 'CRITICAL' || r.severity === 'ERROR');
+    }
+    if (filterSeverity === 'WARNING') {
+      return reviews.filter((r) => r.severity === 'WARNING');
+    }
+    if (filterSeverity === 'INFO') {
+      return reviews.filter((r) => r.severity === 'INFO');
+    }
+    return reviews;
+  }, [reviews, filterSeverity]);
+
+  // Semantic labels grouped
+  const groupedSemantics = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const s of semanticLabels) {
+      map.set(s.label, (map.get(s.label) || 0) + 1);
+    }
+    return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+  }, [semanticLabels]);
+
+  const getSeverityBadge = (severity: Review['severity']) => {
     switch (severity) {
       case 'CRITICAL':
+        return (
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200 flex items-center gap-1">
+            <AlertCircle className="w-3 h-3 text-rose-600" /> Nghiêm trọng
+          </span>
+        );
       case 'ERROR':
-        return <AlertCircle className="w-4 h-4 text-red-500" />;
+        return (
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200 flex items-center gap-1">
+            <AlertCircle className="w-3 h-3 text-rose-600" /> Lỗi
+          </span>
+        );
       case 'WARNING':
-        return <AlertTriangle className="w-4 h-4 text-orange-500" />;
+        return (
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-1">
+            <AlertTriangle className="w-3 h-3 text-amber-600" /> Cảnh báo
+          </span>
+        );
       case 'INFO':
-        return <Info className="w-4 h-4 text-blue-500" />;
       default:
-        return <Info className="w-4 h-4 text-gray-500" />;
+        return (
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200 flex items-center gap-1">
+            <Info className="w-3 h-3 text-blue-600" /> Gợi ý
+          </span>
+        );
     }
   };
 
-  const getSeverityColor = (severity: string) => {
-    switch (severity) {
-      case 'CRITICAL':
-      case 'ERROR':
-        return 'bg-red-50 border-red-200';
-      case 'WARNING':
-        return 'bg-orange-50 border-orange-200';
-      case 'INFO':
-        return 'bg-blue-50 border-blue-200';
-      default:
-        return 'bg-gray-50 border-gray-200';
+  const handleSendMessage = async (customPrompt?: string) => {
+    const messageToSend = (customPrompt || inputMessage).trim();
+    if (!messageToSend || isChatLoading) return;
+
+    setInputMessage('');
+    setChatError(null);
+
+    const userMessage: ChatMessage = {
+      id: `user_${Date.now()}`,
+      role: 'user',
+      content: messageToSend,
+      timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setIsChatLoading(true);
+
+    try {
+      const historyPayload = messages.slice(-6).map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: messageToSend,
+          history: historyPayload,
+          document,
+          reviews,
+          selectedContext: chatContext || undefined,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || 'Lỗi khi gửi câu hỏi đến AI');
+      }
+
+      const assistantMessage: ChatMessage = {
+        id: `ai_${Date.now()}`,
+        role: 'assistant',
+        content: data.answer,
+        timestamp: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+      };
+
+      setMessages((prev) => [...prev, assistantMessage]);
+    } catch (err) {
+      setChatError(err instanceof Error ? err.message : 'Không thể kết nối đến trợ lý AI');
+    } finally {
+      setIsChatLoading(false);
     }
   };
 
-  const getSeverityLabel = (severity: string) => {
-    switch (severity) {
-      case 'CRITICAL':
-        return 'Nghiêm trọng';
-      case 'ERROR':
-        return 'Lỗi';
-      case 'WARNING':
-        return 'Cảnh báo';
-      case 'INFO':
-        return 'Thông tin';
-      default:
-        return severity;
+  const handleCopy = (id: string, text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
+
+  const handleAskAboutReview = (review: Review) => {
+    const annotation = annotations.find((a) => a.reviewId === review.reviewId);
+    const reviewNum = reviewIndexMap.get(review.reviewId) || 1;
+    const context = {
+      text: `${review.message}. ${review.suggestion || ''}`,
+      page: annotation?.page || 1,
+      targetId: review.targetId,
+      title: `Nhận xét #${reviewNum} (${review.ruleId})`,
+    };
+
+    if (onSelectContextForChat) {
+      onSelectContextForChat(context);
     }
+    handleTabChange('chat');
+    setInputMessage(`Gợi ý giúp tôi cách chỉnh sửa phần này sao cho chuẩn CV 5512: "${review.message}"`);
   };
 
   return (
-    <div className="h-full flex flex-col">
-      {/* Header */}
-      <div className="px-4 py-3 border-b border-gray-200">
-        <h2 className="font-semibold text-gray-800">AI Reviews</h2>
-        <p className="text-sm text-gray-500 mt-1">
-          {reviews.length} nhận xét được tìm thấy
-        </p>
-      </div>
+    <div className="h-full flex flex-col bg-white border-l border-slate-200">
+      {/* Top Rubric Score Header */}
+      <div
+        onClick={() => handleTabChange('rubric')}
+        className="p-4 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white border-b border-slate-700 cursor-pointer group transition-all"
+        title="Nhấp để xem bảng thẩm định chi tiết Rubric 100 điểm"
+      >
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+            <Award className="w-4 h-4 text-amber-400" /> Thẩm Định Rubric 100đ
+          </span>
+          <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${effectiveGrade.color}`}>
+            {effectiveGrade.label}
+          </span>
+        </div>
 
-      {/* Review List */}
-      <div className="flex-1 overflow-y-auto">
-        {reviews.length === 0 ? (
-          <div className="p-4 text-center text-gray-500">
-            <CheckCircle2 className="w-12 h-12 mx-auto mb-2 text-green-500" />
-            <p>Không có vấn đề nào được phát hiện!</p>
-          </div>
-        ) : (
-          <div className="divide-y divide-gray-100">
-            {['CRITICAL', 'ERROR', 'WARNING', 'INFO'].map((severity) => {
-              const groupReviews = groupedReviews[severity];
-              if (!groupReviews || groupReviews.length === 0) return null;
-
-              const isExpanded = expandedGroups.has(severity);
-
-              return (
-                <div key={severity}>
-                  {/* Group Header */}
-                  <button
-                    onClick={() => toggleGroup(severity)}
-                    className={cn(
-                      'w-full px-4 py-3 flex items-center justify-between border-l-4',
-                      getSeverityColor(severity).split(' ')[0],
-                      getSeverityColor(severity).split(' ')[1].replace('border-', 'border-l-')
-                    )}
-                    style={{
-                      borderLeftColor: severity === 'ERROR' || severity === 'CRITICAL' ? '#ef4444' :
-                        severity === 'WARNING' ? '#f97316' : '#3b82f6'
-                    }}
-                  >
-                    <div className="flex items-center gap-2">
-                      {getSeverityIcon(severity)}
-                      <span className="font-medium text-gray-700">
-                        {getSeverityLabel(severity)}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-gray-500">
-                        {groupReviews.length}
-                      </span>
-                      {isExpanded ? (
-                        <ChevronDown className="w-4 h-4" />
-                      ) : (
-                        <ChevronRight className="w-4 h-4" />
-                      )}
-                    </div>
-                  </button>
-
-                  {/* Group Reviews */}
-                  {isExpanded && (
-                    <div className="divide-y divide-gray-100">
-                      {groupReviews.map((review) => {
-                        const annotation = annotations.find(
-                          (a) => a.reviewId === review.reviewId
-                        );
-                        const isSelected = selectedAnnotation?.reviewId === review.reviewId;
-
-                        return (
-                          <button
-                            key={review.reviewId}
-                            onClick={() => {
-                              onReviewClick(review);
-                              if (annotation) {
-                                onAnnotationClick(annotation);
-                              }
-                            }}
-                            className={cn(
-                              'w-full text-left p-4 transition-colors',
-                              isSelected ? 'bg-blue-50' : 'hover:bg-gray-50'
-                            )}
-                          >
-                            <div className="flex items-start gap-2">
-                              <MessageSquare className="w-4 h-4 text-gray-400 flex-shrink-0 mt-0.5" />
-                              <div className="flex-1 min-w-0">
-                                <p className="text-sm text-gray-800 line-clamp-2">
-                                  {review.message}
-                                </p>
-                                {review.suggestion && (
-                                  <p className="text-xs text-gray-500 mt-1 italic">
-                                    💡 {review.suggestion}
-                                  </p>
-                                )}
-                                <div className="flex items-center gap-2 mt-2">
-                                  <span className="text-xs text-gray-400">
-                                    {review.targetId}
-                                  </span>
-                                  <span className="text-xs text-gray-400">
-                                    •
-                                  </span>
-                                  <span className="text-xs text-gray-400">
-                                    {Math.round(review.confidence * 100)}%
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
-      {/* Footer Summary */}
-      <div className="px-4 py-3 border-t border-gray-200 bg-gray-50">
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-500">Tổng quan:</span>
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-red-500"></span>
-              {(groupedReviews.ERROR?.length || 0) + (groupedReviews.CRITICAL?.length || 0)}
+        <div className="flex items-baseline justify-between">
+          <div className="flex items-baseline gap-1">
+            <span className="text-3xl font-extrabold text-white tracking-tight group-hover:text-amber-300 transition-colors">
+              {effectiveScore}
             </span>
-            <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-orange-500"></span>
-              {groupedReviews.WARNING?.length || 0}
+            <span className="text-sm font-medium text-slate-400">/ {effectiveMaxScore}đ</span>
+          </div>
+
+          <div className="flex items-center gap-2.5 text-xs">
+            <span className="flex items-center gap-1 text-rose-300 font-medium">
+              <span className="w-2 h-2 rounded-full bg-rose-500"></span>
+              {stats.critical + stats.error} lỗi
             </span>
-            <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-              {groupedReviews.INFO?.length || 0}
+            <span className="flex items-center gap-1 text-amber-300 font-medium">
+              <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+              {stats.warning} cảnh báo
+            </span>
+            <span className="flex items-center gap-1 text-blue-300 font-medium">
+              <span className="w-2 h-2 rounded-full bg-blue-400"></span>
+              {stats.info} gợi ý
             </span>
           </div>
         </div>
+
+        {/* Score Progress Bar */}
+        <div className="w-full h-1.5 bg-slate-700 rounded-full mt-3 overflow-hidden">
+          <div
+            className={`h-full rounded-full transition-all duration-500 ${
+              effectiveScore >= 85
+                ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                : effectiveScore >= 70
+                ? 'bg-gradient-to-r from-blue-500 to-indigo-400'
+                : 'bg-gradient-to-r from-rose-500 to-amber-400'
+            }`}
+            style={{ width: `${Math.min((effectiveScore / effectiveMaxScore) * 100, 100)}%` }}
+          />
+        </div>
       </div>
+
+      {/* Navigation Tabs (4 Tabs) */}
+      <div className="flex border-b border-slate-200 bg-slate-50 px-2 pt-2 gap-1 text-xs font-semibold overflow-x-auto">
+        <button
+          onClick={() => handleTabChange('rubric')}
+          className={`pb-2.5 px-2.5 border-b-2 flex items-center gap-1.5 transition-all whitespace-nowrap ${
+            activeTab === 'rubric'
+              ? 'border-emerald-600 text-emerald-700 font-bold'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          <BarChart3 className="w-3.5 h-3.5 text-emerald-600" />
+          <span>Thẩm Định (100đ)</span>
+        </button>
+
+        <button
+          onClick={() => handleTabChange('reviews')}
+          className={`pb-2.5 px-2.5 border-b-2 flex items-center gap-1.5 transition-all whitespace-nowrap ${
+            activeTab === 'reviews'
+              ? 'border-blue-600 text-blue-600 font-bold'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+          <span>Góp Ý Sửa ({reviews.length})</span>
+        </button>
+
+        <button
+          onClick={() => handleTabChange('chat')}
+          className={`pb-2.5 px-2.5 border-b-2 flex items-center gap-1.5 transition-all relative whitespace-nowrap ${
+            activeTab === 'chat'
+              ? 'border-indigo-600 text-indigo-600 font-bold'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          <MessageSquare className="w-3.5 h-3.5 text-indigo-600" />
+          <span>Hỏi Đáp AI</span>
+          <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+        </button>
+
+        <button
+          onClick={() => handleTabChange('semantics')}
+          className={`pb-2.5 px-2.5 border-b-2 flex items-center gap-1.5 transition-all whitespace-nowrap ${
+            activeTab === 'semantics'
+              ? 'border-violet-600 text-violet-600 font-bold'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          <Tag className="w-3.5 h-3.5 text-violet-600" />
+          <span>Ngữ Nghĩa ({semanticLabels.length})</span>
+        </button>
+      </div>
+
+      {/* Tab 1: Rubric 100-Point Grading Tab (BEEKNOEE_AI_CONFIG.md) */}
+      {activeTab === 'rubric' && (
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          {/* Rubric Criteria Section */}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h4 className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
+                <Target className="w-4 h-4 text-emerald-600" />
+                6 TIÊU CHÍ RUBRIC CHUẨN CV 5512 (100 ĐIỂM)
+              </h4>
+              <span className="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+                {effectiveScore} / {effectiveMaxScore}đ
+              </span>
+            </div>
+
+            <div className="space-y-2.5">
+              {Object.entries(rubricCategories).map(([key, cat]) => {
+                const IconComponent = cat.icon || Target;
+                const percentage = Math.min(Math.round((cat.score / cat.maxScore) * 100), 100);
+
+                return (
+                  <div
+                    key={key}
+                    className="p-3 rounded-xl bg-slate-50/80 border border-slate-200 hover:border-slate-300 transition-all space-y-2"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="p-1 rounded-md bg-white border border-slate-200 text-slate-700">
+                          <IconComponent className="w-3.5 h-3.5 text-indigo-600" />
+                        </div>
+                        <span className="font-bold text-slate-800 text-xs">{cat.name}</span>
+                      </div>
+                      <span className="font-extrabold text-xs text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+                        {cat.score} / {cat.maxScore}đ
+                      </span>
+                    </div>
+
+                    {/* Progress */}
+                    <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${
+                          percentage >= 85
+                            ? 'bg-emerald-500'
+                            : percentage >= 70
+                            ? 'bg-blue-500'
+                            : 'bg-amber-500'
+                        }`}
+                        style={{ width: `${percentage}%` }}
+                      />
+                    </div>
+
+                    <p className="text-[11px] text-slate-600 leading-relaxed italic bg-white p-2 rounded-lg border border-slate-100">
+                      {cat.detail}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Strengths Card */}
+          <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+            <h5 className="font-bold text-emerald-950 text-xs flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+              Điểm Mạnh Sư Phạm Nổi Bật:
+            </h5>
+            <ul className="space-y-1.5 text-[11px] text-emerald-900">
+              {strengths.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-1.5 leading-relaxed">
+                  <span className="text-emerald-600 font-bold">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Weaknesses Card */}
+          <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+            <h5 className="font-bold text-amber-950 text-xs flex items-center gap-1.5">
+              <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+              Tồn Tại & Điểm Cần Khắc Phục:
+            </h5>
+            <ul className="space-y-1.5 text-[11px] text-amber-900">
+              {weaknesses.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-1.5 leading-relaxed">
+                  <span className="text-amber-600 font-bold">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Suggestions Card */}
+          <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+            <h5 className="font-bold text-indigo-950 text-xs flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-indigo-600 flex-shrink-0" />
+              Khuyến Nghị Nâng Cao Chất Lượng Bài Dạy:
+            </h5>
+            <ul className="space-y-1.5 text-[11px] text-indigo-900">
+              {suggestions.map((item, idx) => (
+                <li key={idx} className="flex items-start gap-1.5 leading-relaxed">
+                  <span className="text-indigo-600 font-bold">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Section Breakdown if detected */}
+          {detectedSectionsSummary.length > 0 && (
+            <div className="space-y-2 pt-2 border-t border-slate-200">
+              <h5 className="font-bold text-slate-800 text-xs flex items-center gap-1.5">
+                <FileCheck2 className="w-4 h-4 text-blue-600" />
+                Cấu Trúc Từng Phần Được Bóc Tách (CV 5512):
+              </h5>
+              <div className="space-y-1.5">
+                {detectedSectionsSummary.map((sec: any) => (
+                  <div
+                    key={sec.key}
+                    className="p-2.5 rounded-lg bg-white border border-slate-200 flex items-center justify-between text-xs"
+                  >
+                    <div>
+                      <span className="font-semibold text-slate-800">{sec.title}</span>
+                      <p className="text-[10px] text-slate-400 mt-0.5">
+                        {sec.isDetected
+                          ? `${sec.paragraphCount} đoạn văn bản (trang ${sec.startPage}-${sec.endPage})`
+                          : 'Chưa có trong bài soạn'}
+                      </p>
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        sec.isDetected
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-rose-100 text-rose-800'
+                      }`}
+                    >
+                      {sec.isDetected ? 'ĐÃ CÓ' : 'THIẾU'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="pt-2">
+            <button
+              onClick={() => handleTabChange('reviews')}
+              className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
+            >
+              <span>Xem {reviews.length} Góp Ý Sửa Mẫu Chuẩn 5512</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 2: Reviews Tab */}
+      {activeTab === 'reviews' && (
+        <>
+          {/* Quick Filter Chips */}
+          <div className="p-2.5 border-b border-slate-200/80 bg-white flex items-center gap-1.5 overflow-x-auto text-xs">
+            <button
+              onClick={() => setFilterSeverity('ALL')}
+              className={`px-2.5 py-1 rounded-full font-medium transition-all ${
+                filterSeverity === 'ALL'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              }`}
+            >
+              Tất cả ({reviews.length})
+            </button>
+            <button
+              onClick={() => setFilterSeverity('ERRORS')}
+              className={`px-2.5 py-1 rounded-full font-medium transition-all ${
+                filterSeverity === 'ERRORS'
+                  ? 'bg-rose-600 text-white shadow-xs'
+                  : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
+              }`}
+            >
+              Lỗi ({stats.critical + stats.error})
+            </button>
+            <button
+              onClick={() => setFilterSeverity('WARNING')}
+              className={`px-2.5 py-1 rounded-full font-medium transition-all ${
+                filterSeverity === 'WARNING'
+                  ? 'bg-amber-600 text-white shadow-xs'
+                  : 'bg-amber-50 text-amber-700 hover:bg-amber-100'
+              }`}
+            >
+              Cảnh báo ({stats.warning})
+            </button>
+            <button
+              onClick={() => setFilterSeverity('INFO')}
+              className={`px-2.5 py-1 rounded-full font-medium transition-all ${
+                filterSeverity === 'INFO'
+                  ? 'bg-blue-600 text-white shadow-xs'
+                  : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+              }`}
+            >
+              Gợi ý ({stats.info})
+            </button>
+          </div>
+
+          {/* Review Items List */}
+          <div className="flex-1 overflow-y-auto p-3 space-y-3">
+            {isLoading ? (
+              <div className="space-y-3">
+                <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl flex items-center gap-2.5 text-xs text-blue-800 animate-pulse">
+                  <div className="w-4 h-4 rounded-full border-2 border-blue-600 border-t-transparent animate-spin flex-shrink-0" />
+                  <span className="font-semibold">Đang thẩm định & đối soát chuẩn CV 5512...</span>
+                </div>
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl animate-pulse space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <div className="h-4 w-24 bg-slate-200 rounded-full" />
+                      <div className="h-4 w-12 bg-slate-200 rounded-full" />
+                    </div>
+                    <div className="h-3 w-5/6 bg-slate-200 rounded" />
+                    <div className="h-3 w-4/6 bg-slate-200 rounded" />
+                  </div>
+                ))}
+              </div>
+            ) : error ? (
+              <div className="p-6 text-center text-slate-500 flex flex-col items-center">
+                <AlertCircle className="w-10 h-10 text-rose-500 mb-2" />
+                <p className="text-xs font-bold text-rose-800 mb-1">Thẩm định chưa hoàn tất</p>
+                <p className="text-[11px] text-slate-500 mb-3">{error}</p>
+                {onRetry && (
+                  <button
+                    onClick={onRetry}
+                    className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold text-xs shadow-xs hover:bg-blue-700 transition-colors"
+                  >
+                    Thử Lại Thẩm Định
+                  </button>
+                )}
+              </div>
+            ) : filteredReviews.length === 0 ? (
+              <div className="p-8 text-center text-slate-400 flex flex-col items-center">
+                <CheckCircle2 className="w-12 h-12 text-emerald-500 mb-2 opacity-80" />
+                <p className="text-sm font-semibold text-slate-700">
+                  Không tìm thấy vấn đề nào!
+                </p>
+                <p className="text-xs text-slate-400 mt-1 max-w-xs mb-3">
+                  Mục tiêu và các hoạt động trong giáo án đều thỏa mãn các tiêu chí được lọc.
+                </p>
+                {onRetry && (
+                  <button
+                    onClick={onRetry}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-200 hover:bg-blue-100 transition-colors"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                    Thẩm Định Lại
+                  </button>
+                )}
+              </div>
+            ) : (
+              filteredReviews.map((review) => {
+                const annotation = annotations.find((a) => a.reviewId === review.reviewId);
+                const isSelected = selectedAnnotation?.reviewId === review.reviewId;
+                const isHovered = hoveredReviewId === review.reviewId;
+                const reviewNumber = reviewIndexMap.get(review.reviewId) || 1;
+
+                return (
+                  <div
+                    key={review.reviewId}
+                    onClick={() => {
+                      onReviewClick(review);
+                      if (annotation) onAnnotationClick(annotation);
+                    }}
+                    onMouseEnter={() => onHoverReview && onHoverReview(review.reviewId)}
+                    onMouseLeave={() => onHoverReview && onHoverReview(null)}
+                    className={`p-3.5 rounded-xl border transition-all cursor-pointer relative group ${
+                      isSelected
+                        ? 'border-blue-600 bg-blue-50/40 shadow-sm ring-1 ring-blue-600'
+                        : isHovered
+                        ? 'border-blue-300 bg-blue-50/20'
+                        : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs'
+                    }`}
+                  >
+                    {/* Header */}
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-5 h-5 rounded-md bg-slate-900 text-white font-extrabold text-[11px] flex items-center justify-center flex-shrink-0">
+                          #{reviewNumber}
+                        </span>
+                        {getSeverityBadge(review.severity)}
+                      </div>
+
+                      {annotation?.page && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onReviewClick(review);
+                            if (annotation) onAnnotationClick(annotation);
+                          }}
+                          className="text-[10px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-md flex-shrink-0 flex items-center gap-1 transition-colors cursor-pointer"
+                          title="Bấm để chuyển ngay đến trang này trên bản PDF"
+                        >
+                          <Target className="w-2.5 h-2.5 text-blue-600" />
+                          <span>Trang {annotation.page}</span>
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Message */}
+                    <p className="text-xs font-bold text-slate-800 leading-snug mb-2">
+                      {review.message}
+                    </p>
+
+                    {/* Quote */}
+                    {review.quote && (
+                      <div className="p-2 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 italic mb-2 leading-relaxed">
+                        <span className="not-italic font-bold text-slate-400 text-[9px] uppercase tracking-wider block mb-0.5">
+                          Trích dẫn gốc trong giáo án:
+                        </span>
+                        &ldquo;{review.quote}&rdquo;
+                      </div>
+                    )}
+
+                    {/* Error detail / Pedagogical Impact */}
+                    {review.errorDetail && (
+                      <div className="text-[11px] text-rose-900 bg-rose-50/70 border border-rose-200/70 p-2 rounded-lg mb-2 leading-relaxed">
+                        <span className="font-bold block text-[10px] text-rose-800 mb-0.5">
+                          ⚠️ Tác động sư phạm khi lên lớp:
+                        </span>
+                        {review.errorDetail}
+                      </div>
+                    )}
+
+                    {/* Suggestion & Rewrite Example */}
+                    {review.suggestion && (
+                      <div className="text-[11px] text-emerald-950 bg-emerald-50/70 border border-emerald-200/80 p-2.5 rounded-lg mb-2 leading-relaxed">
+                        <span className="font-bold block text-[10px] text-emerald-800 mb-0.5 flex items-center gap-1">
+                          <Sparkles className="w-3 h-3 text-emerald-600" /> Hướng dẫn điều chỉnh:
+                        </span>
+                        {review.suggestion}
+
+                        {review.suggestionExample && (
+                          <div className="mt-2 pt-2 border-t border-emerald-200/60">
+                            <div className="flex items-center justify-between mb-1">
+                              <span className="font-extrabold text-[10px] text-emerald-900 uppercase">
+                                💡 Soạn mẫu chuẩn 5512:
+                              </span>
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleCopy(review.reviewId, review.suggestionExample || '');
+                                }}
+                                className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 hover:text-emerald-900 bg-white/80 px-1.5 py-0.5 rounded border border-emerald-200 transition-colors"
+                              >
+                                {copiedId === review.reviewId ? (
+                                  <>
+                                    <Check className="w-2.5 h-2.5 text-emerald-600" />
+                                    <span>Đã sao chép</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-2.5 h-2.5" />
+                                    <span>Sao chép mẫu</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                            <div className="bg-white p-2 rounded border border-emerald-200 text-slate-800 text-[11px] font-mono leading-relaxed select-text whitespace-pre-wrap">
+                              {review.suggestionExample}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Action Bar */}
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onReviewClick(review);
+                          if (annotation) onAnnotationClick(annotation);
+                        }}
+                        className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 font-semibold hover:underline"
+                        title="Chuyển đến vị trí đoạn này trên trang PDF"
+                      >
+                        <Target className="w-3 h-3" />
+                        <span>Xem Trang {annotation?.page || 1}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleAskAboutReview(review);
+                        }}
+                        className="inline-flex items-center gap-1 text-indigo-600 hover:text-indigo-800 font-semibold hover:underline"
+                      >
+                        <MessageSquare className="w-3 h-3" />
+                        <span>Hỏi AI về mục này</span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        </>
+      )}
+
+      {/* Tab 3: Contextual AI Assistant Chat Tab */}
+      {activeTab === 'chat' && (
+        <div className="flex-1 flex flex-col overflow-hidden bg-slate-50/50">
+          {/* Active Context Banner */}
+          {chatContext && (
+            <div className="p-2.5 bg-indigo-50/90 border-b border-indigo-200 flex items-center justify-between text-xs text-indigo-900">
+              <div className="flex items-center gap-2 overflow-hidden">
+                <Target className="w-4 h-4 text-indigo-600 flex-shrink-0" />
+                <span className="truncate">
+                  Đang trao đổi về: <strong>{chatContext.title || `Trang ${chatContext.page}`}</strong>
+                </span>
+              </div>
+              <button
+                onClick={onClearChatContext}
+                className="p-1 rounded-md text-indigo-500 hover:text-indigo-800 hover:bg-indigo-100 transition-colors"
+                title="Bỏ ngữ cảnh chọn"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
+          {/* Chat Messages */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
+              >
+                <div className="flex items-center gap-1.5 mb-1 px-1">
+                  <span className="text-[10px] font-semibold text-slate-400">
+                    {msg.role === 'user' ? 'Thầy/Cô' : 'Trợ Lý Sư Phạm AI'}
+                  </span>
+                  <span className="text-[9px] text-slate-400">• {msg.timestamp}</span>
+                </div>
+
+                <div
+                  className={`p-3.5 rounded-2xl max-w-[92%] text-xs leading-relaxed ${
+                    msg.role === 'user'
+                      ? 'bg-indigo-600 text-white rounded-tr-xs shadow-xs'
+                      : 'bg-white border border-slate-200 text-slate-800 rounded-tl-xs shadow-xs whitespace-pre-wrap'
+                  }`}
+                >
+                  {msg.content}
+                </div>
+              </div>
+            ))}
+
+            {isChatLoading && (
+              <div className="flex items-center gap-2 text-xs text-slate-500 p-2 bg-white rounded-xl border border-slate-200 w-fit">
+                <div className="w-3.5 h-3.5 rounded-full border-2 border-indigo-600 border-t-transparent animate-spin" />
+                <span>Trợ lý AI đang tư duy và soạn phản hồi...</span>
+              </div>
+            )}
+
+            {chatError && (
+              <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-center justify-between">
+                <span>{chatError}</span>
+                <button
+                  onClick={() => handleSendMessage()}
+                  className="text-xs font-bold text-rose-900 underline ml-2"
+                >
+                  Thử lại
+                </button>
+              </div>
+            )}
+
+            <div ref={chatMessagesEndRef} />
+          </div>
+
+          {/* Quick Prompts */}
+          <div className="p-2 border-t border-slate-200/80 bg-white">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1.5 text-[11px]">
+              {QUICK_PROMPTS.map((prompt, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => handleSendMessage(prompt)}
+                  disabled={isChatLoading}
+                  className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium whitespace-nowrap transition-colors flex-shrink-0 disabled:opacity-50"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+
+            {/* Input Bar */}
+            <div className="flex items-center gap-2 pt-1">
+              <input
+                type="text"
+                value={inputMessage}
+                onChange={(e) => setInputMessage(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSendMessage();
+                  }
+                }}
+                placeholder={
+                  chatContext
+                    ? `Hỏi AI về "${chatContext.title || 'mục đang chọn'}"...`
+                    : 'Đặt câu hỏi hoặc yêu cầu soạn mẫu theo CV 5512...'
+                }
+                disabled={isChatLoading}
+                className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 disabled:opacity-60 transition-all"
+              />
+              <button
+                onClick={() => handleSendMessage()}
+                disabled={!inputMessage.trim() || isChatLoading}
+                className="p-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white rounded-xl shadow-xs transition-all active:scale-95 disabled:cursor-not-allowed flex-shrink-0"
+                title="Gửi câu hỏi"
+              >
+                <Send className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 4: Semantic Classification Tab */}
+      {activeTab === 'semantics' && (
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+          <div className="p-3 bg-blue-50 rounded-xl border border-blue-200/70 text-xs text-blue-900 leading-relaxed">
+            <p className="font-semibold mb-1 flex items-center gap-1">
+              <Layers className="w-3.5 h-3.5 text-blue-600" />
+              Tổng quan cấu trúc ngữ nghĩa
+            </p>
+            Hệ thống đã phân tích và gắn nhãn các thành phần trong giáo án để đối chiếu với yêu cầu sư phạm:
+          </div>
+
+          <div className="space-y-2">
+            {groupedSemantics.map(([label, count]) => (
+              <div
+                key={label}
+                className="p-3 rounded-lg bg-white border border-slate-200 flex items-center justify-between text-xs"
+              >
+                <div>
+                  <span className="font-bold text-slate-800">{label}</span>
+                  <p className="text-[10px] text-slate-400 mt-0.5">
+                    {label === 'OBJECTIVE'
+                      ? 'Mục tiêu bài học (Kiến thức/Kỹ năng/Thái độ)'
+                      : label === 'TEACHER_ACTION'
+                      ? 'Hoạt động hướng dẫn của Giáo viên'
+                      : label === 'STUDENT_ACTION'
+                      ? 'Hoạt động học tập của Học sinh'
+                      : label === 'TEACHING_MATERIAL'
+                      ? 'Thiết bị & Đồ dùng dạy học'
+                      : label === 'SECTION_HEADER'
+                      ? 'Tiêu đề các phần / Hoạt động'
+                      : label === 'HOMEWORK'
+                      ? 'Vận dụng / Hướng dẫn về nhà'
+                      : 'Nội dung bổ trợ'}
+                  </p>
+                </div>
+                <span className="px-2 py-1 rounded-md bg-slate-100 font-bold text-slate-700">
+                  {count} đoạn
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

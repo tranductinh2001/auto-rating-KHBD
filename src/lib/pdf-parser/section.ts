@@ -111,8 +111,8 @@ export function getSectionBbox(
 
   const startX = startParagraph.bbox.x;
   const startY = startParagraph.bbox.y;
-  const endX = endParagraph?.bbox.x + (endParagraph?.bbox.width || 0) || startParagraph.bbox.x;
-  const endY = endParagraph?.bbox.y || startParagraph.bbox.y;
+  const endX = endParagraph?.bbox ? endParagraph.bbox.x + endParagraph.bbox.width : startParagraph.bbox.x;
+  const endY = endParagraph?.bbox ? endParagraph.bbox.y : startParagraph.bbox.y;
 
   return {
     x: startX,

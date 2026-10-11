@@ -38,3 +38,9 @@ Thumbs.db
 # Cache
 .cache/
 .parcel-cache/
+*.tsbuildinfo
+
+# Scratch & Generated Outputs
+outputs/
+scratch_*
+

@@ -68,17 +68,18 @@ function resolveSectionBbox(section: Section, document: DocumentIR): ResolvedTar
     return { found: false };
   }
 
+  const endP = endParagraph || startParagraph;
+  const minY = Math.min(startParagraph.bbox.y, endP.bbox.y);
+  const maxY = Math.max(
+    startParagraph.bbox.y + startParagraph.bbox.height,
+    endP.bbox.y + endP.bbox.height
+  );
+
   const bbox: BoundingBox = {
-    x: startParagraph.bbox.x,
-    y: endParagraph?.bbox.y || startParagraph.bbox.y,
-    width: Math.max(
-      startParagraph.bbox.width,
-      endParagraph?.bbox.width || 0
-    ),
-    height:
-      startParagraph.bbox.y -
-      (endParagraph?.bbox.y || startParagraph.bbox.y) +
-      startParagraph.bbox.height,
+    x: Math.min(startParagraph.bbox.x, endP.bbox.x),
+    y: minY,
+    width: Math.max(startParagraph.bbox.width, endP.bbox.width),
+    height: Math.max(maxY - minY, startParagraph.bbox.height),
   };
 
   return {
@@ -102,22 +103,28 @@ function resolveActivityBbox(activity: Activity, document: DocumentIR): Resolved
     return { found: false };
   }
 
+  // If start and end are on the same page, encompass heading and introductory lines (max height 120pt)
+  const isSamePage = endParagraph && endParagraph.page === startParagraph.page;
+  const targetEndP = isSamePage ? endParagraph : startParagraph;
+
+  const minY = Math.min(startParagraph.bbox.y, targetEndP.bbox.y);
+  const rawMaxY = Math.max(
+    startParagraph.bbox.y + startParagraph.bbox.height,
+    targetEndP.bbox.y + targetEndP.bbox.height
+  );
+  // Cap height to max 100pt so it doesn't mask entire page
+  const clampedHeight = Math.min(Math.max(rawMaxY - minY, startParagraph.bbox.height), 100);
+
   const bbox: BoundingBox = {
-    x: startParagraph.bbox.x,
-    y: endParagraph?.bbox.y || startParagraph.bbox.y,
-    width: Math.max(
-      startParagraph.bbox.width,
-      endParagraph?.bbox.width || 0
-    ),
-    height:
-      startParagraph.bbox.y -
-      (endParagraph?.bbox.y || startParagraph.bbox.y) +
-      startParagraph.bbox.height,
+    x: Math.min(startParagraph.bbox.x, targetEndP.bbox.x),
+    y: minY,
+    width: Math.max(startParagraph.bbox.width, targetEndP.bbox.width),
+    height: clampedHeight,
   };
 
   return {
     found: true,
-    page: activity.startPage,
+    page: startParagraph.page || activity.startPage,
     bbox,
     type: 'activity',
     element: activity,
@@ -129,11 +136,10 @@ export function pdfToScreen(
   pageHeight: number,
   scale: number
 ): { x: number; y: number; width: number; height: number } {
-  // PDF coordinates: origin at bottom-left, Y increases upward
-  // Screen coordinates: origin at top-left, Y increases downward
+  // DocumentIR coordinates are normalized top-down (origin at top-left, Y increases downward)
   return {
     x: bbox.x * scale,
-    y: pageHeight - (bbox.y + bbox.height) * scale,
+    y: bbox.y * scale,
     width: bbox.width * scale,
     height: bbox.height * scale,
   };
@@ -147,7 +153,7 @@ export function screenToPdf(
 ): { x: number; y: number } {
   return {
     x: screenX / scale,
-    y: (pageHeight - screenY) / scale,
+    y: screenY / scale,
   };
 }
 

@@ -187,3 +187,74 @@ export async function classifyParagraphs(
 
   return allLabels;
 }
+
+export function classifyParagraphHeuristic(
+  text: string,
+  type?: string
+): { label: SemanticLabelType; confidence: number } {
+  const lower = text.toLowerCase().trim();
+
+  if (type?.startsWith('heading') || /^(I|II|III|IV|V|VI|VII|VIII|IX|X)\.\s+/i.test(text)) {
+    return { label: 'SECTION_HEADER', confidence: 0.9 };
+  }
+  if (/^hoạt động\s*\d*[:\-]/i.test(lower) || /^hoat dong\s*\d*[:\-]/i.test(lower)) {
+    return { label: 'SECTION_HEADER', confidence: 0.85 };
+  }
+  if (
+    /^(mục tiêu|yêu cầu cần đạt|chuẩn kiến thức|kiến thức|kỹ năng|thái độ|kien thuc|ky nang|thai do|năng lực|phẩm chất)/i.test(
+      lower
+    ) ||
+    /(mục tiêu|yêu cầu cần đạt):/i.test(lower)
+  ) {
+    return { label: 'OBJECTIVE', confidence: 0.85 };
+  }
+  if (
+    /^(gv|giáo viên|thầy|cô)\s*[:\-]/i.test(lower) ||
+    /giáo viên (hướng dẫn|yêu cầu|nhận xét|cho|gọi|gợi ý)/i.test(lower)
+  ) {
+    return { label: 'TEACHER_ACTION', confidence: 0.85 };
+  }
+  if (
+    /^(hs|học sinh)\s*[:\-]/i.test(lower) ||
+    /học sinh (lắng nghe|thực hiện|thảo luận|làm việc|báo cáo|trả lời|quan sát)/i.test(lower)
+  ) {
+    return { label: 'STUDENT_ACTION', confidence: 0.85 };
+  }
+  if (
+    /^(chuẩn bị|đồ dùng|thiết bị|học liệu|phương tiện)/i.test(lower) ||
+    /(bảng phụ|máy chiếu|phiếu học tập|tranh ảnh|vở bài tập)/i.test(lower)
+  ) {
+    return { label: 'TEACHING_MATERIAL', confidence: 0.8 };
+  }
+  if (/^(sản phẩm|kết quả cần đạt|đáp án)/i.test(lower)) {
+    return { label: 'PRODUCT', confidence: 0.8 };
+  }
+  if (/^(đánh giá|kiểm tra|tiêu chí)/i.test(lower)) {
+    return { label: 'ASSESSMENT', confidence: 0.8 };
+  }
+  if (/^(bài tập về nhà|vận dụng|dặn dò|về nhà)/i.test(lower)) {
+    return { label: 'HOMEWORK', confidence: 0.8 };
+  }
+  if (lower.endsWith('?') || /^(câu hỏi|hỏi:)/i.test(lower)) {
+    return { label: 'QUESTION', confidence: 0.75 };
+  }
+  if (/^(khởi động|mở đầu)/i.test(lower)) {
+    return { label: 'INTRODUCTION', confidence: 0.8 };
+  }
+
+  return { label: 'UNKNOWN', confidence: 0.3 };
+}
+
+export function classifyParagraphsHeuristic(paragraphs: ClassifierInput[]): SemanticLabel[] {
+  return paragraphs.map((p) => {
+    const { label, confidence } = classifyParagraphHeuristic(p.text, p.type);
+    return {
+      id: uuidv4(),
+      targetId: p.id,
+      targetType: 'paragraph' as const,
+      label,
+      confidence,
+      source: 'heuristic' as const,
+    };
+  });
+}

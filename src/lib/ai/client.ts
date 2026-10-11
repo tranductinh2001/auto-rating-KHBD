@@ -1,15 +1,19 @@
 // BeekOne AI Client
 
 import { AIConfig, AIRequest, AIResponse, AIResult, AIMessage } from '@/types';
+import { getAIConfig } from '@/lib/config';
 
-const DEFAULT_CONFIG: Partial<AIConfig> = {
-  provider: 'beeknoee',
-  baseUrl: process.env.BEE_BASE_URL || 'https://platform.beeknoee.com/api/v1',
-  model: process.env.AI_MODEL || 'gemini-2.5-flash-lite',
-  visionModel: 'google/gemini-2.5-flash-lite',
-  timeout: parseInt(process.env.AI_TIMEOUT || '120000', 10),
-  temperature: 0.2,
-  maxTokens: 8192,
+const getInitialConfig = (): Partial<AIConfig> => {
+  const cfg = getAIConfig();
+  return {
+    provider: 'beeknoee',
+    baseUrl: cfg.baseUrl,
+    model: cfg.model,
+    visionModel: cfg.visionModel,
+    timeout: cfg.timeout,
+    temperature: 0.2,
+    maxTokens: 8192,
+  };
 };
 
 export class BeekOneClient {
@@ -21,7 +25,7 @@ export class BeekOneClient {
       throw new Error('API key is required');
     }
     this.apiKey = apiKey;
-    this.config = { ...DEFAULT_CONFIG, ...config, apiKey } as AIConfig;
+    this.config = { ...getInitialConfig(), ...config, apiKey } as AIConfig;
   }
 
   async chat(
@@ -177,9 +181,10 @@ let clientInstance: BeekOneClient | null = null;
 
 export function getBeekOneClient(): BeekOneClient {
   if (!clientInstance) {
-    const apiKey = process.env.BEE_API_KEY;
+    const cfg = getAIConfig();
+    const apiKey = cfg.apiKey;
     if (!apiKey) {
-      throw new Error('BEE_API_KEY environment variable is not set');
+      throw new Error('BEE_API_KEY (hoặc BEEKNOEE_API_KEY, GEMINI_API_KEY) environment variable is not set');
     }
     clientInstance = new BeekOneClient(apiKey);
   }

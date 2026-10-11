@@ -1,4 +1,9 @@
 // Document IR Types
+import { SemanticLabel } from './ai';
+import { Review } from './review';
+import { Annotation } from './annotation';
+
+export type { SemanticLabel, Review, Annotation };
 
 export interface BoundingBox {
   x: number;
@@ -44,6 +49,7 @@ export type ParagraphType =
   | 'figure_caption'
   | 'footnote'
   | 'footer'
+  | 'activity'
   | 'unknown';
 
 export interface Paragraph {
